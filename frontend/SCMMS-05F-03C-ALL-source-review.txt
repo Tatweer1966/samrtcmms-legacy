@@ -1,0 +1,2838 @@
+
+========================================
+FILE: src\smartcmms\modules\assets\AssetDefinitionWorkspace.tsx
+SHA256: 6B7516D6048D865411715E55E43E2098F2EA67827448B70A6E91413FB9810C3C
+========================================
+    1: import React, { useEffect, useState } from 'react';
+    2: import {
+    3:   Box, Button, Chip, Dialog, DialogActions,
+    4:   DialogContent, DialogTitle, Divider, Paper,
+    5:   Stack, TextField, MenuItem, Typography
+    6: } from '@mui/material';
+    7: import { useTranslation } from 'react-i18next';
+    8: import { useAssetRegistry } from './domain/AssetRegistryProvider';
+    9: import type { AssetRecord } from './domain/asset.types';
+   10: 
+   11: type Section =
+   12:   | 'general'
+   13:   | 'technical'
+   14:   | 'maintenance'
+   15:   | 'location'
+   16:   | 'lifecycle'
+   17:   | 'documents'
+   18:   | 'relationships';
+   19: 
+   20: const sections: Section[] = [
+   21:   'general',
+   22:   'technical',
+   23:   'maintenance',
+   24:   'location',
+   25:   'lifecycle',
+   26:   'documents',
+   27:   'relationships'
+   28: ];
+   29: 
+   30: const labels = {
+   31:   en: {
+   32:     title: 'Full Asset Definition',
+   33:     close: 'Close',
+   34:     noAsset: 'Select an asset to view its definition.',
+   35:     missing: 'Not recorded',
+   36:     readOnly: 'Read-only preview - editing will be enabled in a later milestone',
+   37:     general: 'General Data',
+   38:     technical: 'Technical Specifications',
+   39:     maintenance: 'Maintenance Data',
+   40:     location: 'Physical Location',
+   41:     lifecycle: 'Lifecycle & Warranty',
+   42:     documents: 'Documents',
+   43:     relationships: 'Relationships'
+   44:   },
+   45:   ar: {
+   46:     title: 'التعريف الكامل للأصل',
+   47:     close: 'إغلاق',
+   48:     noAsset: 'اختر أصلاً لعرض بياناته.',
+   49:     missing: 'غير مسجل',
+   50:     readOnly: 'عرض فقط - سيتم تفعيل التعديل في مرحلة لاحقة',
+   51:     general: 'البيانات العامة',
+   52:     technical: 'المواصفات الفنية',
+   53:     maintenance: 'بيانات الصيانة',
+   54:     location: 'الموقع الفعلي',
+   55:     lifecycle: 'دورة الحياة والضمان',
+   56:     documents: 'المستندات',
+   57:     relationships: 'العلاقات'
+   58:   }
+   59: };
+   60: 
+   61: export type AssetDefinitionMode = 'create' | 'view' | 'edit';
+   62: 
+   63: type AssetDraft = AssetRecord;
+   64: 
+   65: const createEmptyDraft = (): AssetDraft => ({
+   66:   id: '',
+   67:   code: '',
+   68:   name: '',
+   69:   categoryId: 'UNCLASSIFIED',
+   70:   assetTypeId: 'UNCLASSIFIED',
+   71:   lifecycleState: 'in_stock',
+   72:   maintenance: {
+   73:     strategy: 'corrective',
+   74:     criticality: 'medium',
+   75:     condition: 'unknown'
+   76:   },
+   77:   facilityId: '',
+   78:   locationId: '',
+   79:   specifications: {},
+   80:   createdAt: '',
+   81:   updatedAt: ''
+   82: });
+   83: 
+   84: const cloneAssetDraft = (asset: AssetRecord): AssetDraft => ({
+   85:   ...asset,
+   86:   maintenance: { ...asset.maintenance },
+   87:   specifications: { ...asset.specifications }
+   88: });
+   89: 
+   90: interface Props {
+   91:   mode?: AssetDefinitionMode;
+   92:   open: boolean;
+   93:   assetId: string | null;
+   94:   onClose: () => void;
+   95: }
+   96: 
+   97: export default function AssetDefinitionWorkspace({
+   98:   open,
+   99:   assetId,
+  100:   onClose,
+  101:   mode = 'view'
+  102: }: Props) {
+  103:   const { i18n } = useTranslation();
+  104:   const ar = i18n.language.toLowerCase().startsWith('ar');
+  105:   const t = ar ? labels.ar : labels.en;
+  106:   const { snapshot } = useAssetRegistry();
+  107:   const [section, setSection] = useState<Section>('general');
+  108:   const [draft, setDraft] = useState<AssetDraft | null>(null);
+  109:   const [newSpecificationKey, setNewSpecificationKey] = useState('');
+  110:   const [specificationError, setSpecificationError] = useState('');
+  111: 
+  112:   const modeLabel = ar
+  113:     ? mode === 'create'
+  114:       ? '\u0625\u0636\u0627\u0641\u0629 \u0623\u0635\u0644'
+  115:       : mode === 'edit'
+  116:       ? '\u062a\u0639\u062f\u064a\u0644 \u0623\u0635\u0644'
+  117:       : '\u0639\u0631\u0636 \u0627\u0644\u0623\u0635\u0644'
+  118:     : mode === 'create'
+  119:     ? 'Create Asset'
+  120:     : mode === 'edit'
+  121:     ? 'Edit Asset'
+  122:     : 'View Asset';
+  123: 
+  124:   const modeNotice = ar
+  125:     ? '\u0648\u0636\u0639 \u0627\u0644\u0639\u0631\u0636 \u0641\u0642\u0637 \u062d\u0627\u0644\u064a\u0627\u064b - \u0633\u064a\u062a\u0645 \u062a\u0641\u0639\u064a\u0644 \u0627\u0644\u062a\u062d\u0631\u064a\u0631 \u0648\u0627\u0644\u062d\u0641\u0638 \u0641\u064a \u0627\u0644\u0645\u0631\u062d\u0644\u0629 \u0627\u0644\u062a\u0627\u0644\u064a\u0629'
+  126:     : 'Preview only - editing and saving will be enabled in the next milestone';
+  127: 
+  128:   const asset = snapshot.assets.find(
+  129:     (item) => item.id === assetId
+  130:   );
+  131: 
+  132:   useEffect(() => {
+  133:     if (!open) {
+  134:       setDraft(null);
+  135:       return;
+  136:     }
+  137: 
+  138:     setSection('general');
+  139:     setNewSpecificationKey('');
+  140:     setSpecificationError('');
+  141: 
+  142:     if (mode === 'create') {
+  143:       setDraft(createEmptyDraft());
+  144:     } else if (mode === 'edit' && asset) {
+  145:       setDraft(cloneAssetDraft(asset));
+  146:     } else {
+  147:       setDraft(null);
+  148:     }
+  149:   }, [open, mode, assetId]);
+  150: 
+  151:   const activeRecord = mode === 'view' ? asset : draft;
+  152: 
+  153:   const location = asset
+  154:     ? snapshot.locations.find(
+  155:         (item) => item.id === asset.locationId
+  156:       )
+  157:     : undefined;
+  158: 
+  159:   const facility = asset
+  160:     ? snapshot.facilities.find(
+  161:         (item) => item.id === asset.facilityId
+  162:       )
+  163:     : undefined;
+  164: 
+  165:   const category = asset
+  166:     ? snapshot.categories.find(
+  167:         (item) => item.id === asset.categoryId
+  168:       )
+  169:     : undefined;
+  170: 
+  171:   const assetType = asset
+  172:     ? snapshot.assetTypes.find(
+  173:         (item) => item.id === asset.assetTypeId
+  174:       )
+  175:     : undefined;
+  176: 
+  177:   const display = (value: string | number | boolean | null | undefined) => {
+  178:     if (value === undefined || value === null || value === '') {
+  179:       return t.missing;
+  180:     }
+  181:     return String(value);
+  182:   };
+  183: 
+  184:   const field = (nameEn: string, nameAr: string, value?: string | number | boolean | null) => (
+  185:     <Paper variant="outlined" sx={{ p: 1.5, minWidth: 0 }}>
+  186:       <Typography variant="caption" color="text.secondary">
+  187:         {ar ? nameAr : nameEn}
+  188:       </Typography>
+  189:       <Typography sx={{ mt: 0.5, overflowWrap: 'anywhere' }}>
+  190:         {display(value)}
+  191:       </Typography>
+  192:     </Paper>
+  193:   );
+  194: 
+  195:   const fields = (items: React.ReactNode[]) => (
+  196:     <Box
+  197:       sx={{
+  198:         display: 'grid',
+  199:         gridTemplateColumns: {
+  200:           xs: 'minmax(0, 1fr)',
+  201:           md: 'repeat(2, minmax(0, 1fr))'
+  202:         },
+  203:         gap: 2
+  204:       }}
+  205:     >
+  206:       {items.map((item, index) => (
+  207:         <Box key={index} sx={{ minWidth: 0 }}>
+  208:           {item}
+  209:         </Box>
+  210:       ))}
+  211:     </Box>
+  212:   );
+  213: 
+  214:   const editableField = (
+  215:     nameEn: string,
+  216:     nameAr: string,
+  217:     key: keyof Pick<
+  218:       AssetRecord,
+  219:       | 'code'
+  220:       | 'name'
+  221:       | 'nameAr'
+  222:       | 'description'
+  223:       | 'manufacturer'
+  224:       | 'model'
+  225:       | 'serialNumber'
+  226:       | 'supplierId'
+  227:     >,
+  228:     required = false,
+  229:     multiline = false
+  230:   ) => (
+  231:     <TextField
+  232:       fullWidth
+  233:       required={required}
+  234:       multiline={multiline}
+  235:       minRows={multiline ? 3 : undefined}
+  236:       label={ar ? nameAr : nameEn}
+  237:       value={draft?.[key] ?? ''}
+  238:       onChange={(event) =>
+  239:         setDraft((current) =>
+  240:           current
+  241:             ? { ...current, [key]: event.target.value }
+  242:             : current
+  243:         )
+  244:       }
+  245:     />
+  246:   );
+  247: 
+  248:   const editableSelect = (
+  249:     nameEn: string,
+  250:     nameAr: string,
+  251:     key: 'categoryId' | 'assetTypeId',
+  252:     options: Array<{
+  253:       id: string;
+  254:       nameEn: string;
+  255:       nameAr: string;
+  256:     }>
+  257:   ) => {
+  258:     const selected = draft?.[key] ?? '';
+  259:     const registered = options.some((item) => item.id === selected);
+  260: 
+  261:     return (
+  262:       <TextField
+  263:         select
+  264:         fullWidth
+  265:         label={ar ? nameAr : nameEn}
+  266:         value={selected}
+  267:         onChange={(event) =>
+  268:           setDraft((current) =>
+  269:             current
+  270:               ? { ...current, [key]: event.target.value }
+  271:               : current
+  272:           )
+  273:         }
+  274:       >
+  275:         {!registered && selected && (
+  276:           <MenuItem value={selected}>
+  277:             {selected}
+  278:           </MenuItem>
+  279:         )}
+  280:         {options.map((item) => (
+  281:           <MenuItem key={item.id} value={item.id}>
+  282:             {ar ? item.nameAr : item.nameEn}
+  283:           </MenuItem>
+  284:         ))}
+  285:       </TextField>
+  286:     );
+  287:   };
+  288: 
+  289:   const renderEditableGeneral = () =>
+  290:     fields([
+  291:       editableField('Asset Code', 'كود الأصل', 'code', true),
+  292:       editableField('Asset Name', 'اسم الأصل', 'name', true),
+  293:       editableField('Arabic Name', 'الاسم بالعربية', 'nameAr'),
+  294:       editableField('Description', 'الوصف', 'description', false, true),
+  295:       editableSelect(
+  296:         'Category',
+  297:         'التصنيف',
+  298:         'categoryId',
+  299:         snapshot.categories
+  300:       ),
+  301:       editableSelect(
+  302:         'Equipment Type',
+  303:         'نوع المعدة',
+  304:         'assetTypeId',
+  305:         snapshot.assetTypes.filter(
+  306:           (item) =>
+  307:             !draft?.categoryId ||
+  308:             item.categoryId === draft.categoryId
+  309:         )
+  310:       ),
+  311:       editableField('Manufacturer', 'الشركة المصنعة', 'manufacturer'),
+  312:       editableField('Model', 'الموديل', 'model'),
+  313:       editableField('Serial Number', 'الرقم المسلسل', 'serialNumber'),
+  314:       editableField('Supplier Reference', 'مرجع المورد', 'supplierId')
+  315:     ]);
+  316:   const maintenanceSelect = (
+  317:     nameEn: string,
+  318:     nameAr: string,
+  319:     key: 'condition' | 'criticality' | 'strategy',
+  320:     options: string[]
+  321:   ) => (
+  322:     <TextField
+  323:       select
+  324:       fullWidth
+  325:       label={ar ? nameAr : nameEn}
+  326:       value={draft?.maintenance[key] ?? ''}
+  327:       onChange={(event) =>
+  328:         setDraft((current) =>
+  329:           current
+  330:             ? {
+  331:                 ...current,
+  332:                 maintenance: {
+  333:                   ...current.maintenance,
+  334:                   [key]: event.target.value
+  335:                 }
+  336:               }
+  337:             : current
+  338:         )
+  339:       }
+  340:     >
+  341:       {options.map((option) => (
+  342:         <MenuItem key={option} value={option}>
+  343:           {option.replaceAll('_', ' ')}
+  344:         </MenuItem>
+  345:       ))}
+  346:     </TextField>
+  347:   );
+  348: 
+  349:   const maintenanceText = (
+  350:     nameEn: string,
+  351:     nameAr: string,
+  352:     key:
+  353:       | 'maintenanceTeamId'
+  354:       | 'serviceContractId'
+  355:       | 'lastInspectionAt'
+  356:       | 'nextInspectionAt',
+  357:     date = false
+  358:   ) => (
+  359:     <TextField
+  360:       fullWidth
+  361:       type={date ? 'date' : 'text'}
+  362:       label={ar ? nameAr : nameEn}
+  363:       InputLabelProps={{ shrink: date || undefined }}
+  364:       value={draft?.maintenance[key] ?? ''}
+  365:       onChange={(event) =>
+  366:         setDraft((current) =>
+  367:           current
+  368:             ? {
+  369:                 ...current,
+  370:                 maintenance: {
+  371:                   ...current.maintenance,
+  372:                   [key]: event.target.value
+  373:                 }
+  374:               }
+  375:             : current
+  376:         )
+  377:       }
+  378:     />
+  379:   );
+  380: 
+  381:   const renderEditableMaintenance = () =>
+  382:     fields([
+  383:       <TextField
+  384:         select
+  385:         fullWidth
+  386:         label={ar ? 'حالة دورة الحياة' : 'Lifecycle State'}
+  387:         value={draft?.lifecycleState ?? 'in_stock'}
+  388:         onChange={(event) =>
+  389:           setDraft((current) =>
+  390:             current
+  391:               ? {
+  392:                   ...current,
+  393:                   lifecycleState: event.target.value as AssetRecord['lifecycleState']
+  394:                 }
+  395:               : current
+  396:           )
+  397:         }
+  398:       >
+  399:         {[
+  400:           'in_stock',
+  401:           'installed',
+  402:           'in_service',
+  403:           'out_of_service',
+  404:           'retired',
+  405:           'disposed'
+  406:         ].map((option) => (
+  407:           <MenuItem key={option} value={option}>
+  408:             {option.replaceAll('_', ' ')}
+  409:           </MenuItem>
+  410:         ))}
+  411:       </TextField>,
+  412:       maintenanceSelect(
+  413:         'Condition',
+  414:         'الحالة الفنية',
+  415:         'condition',
+  416:         ['working', 'degraded', 'failed', 'under_inspection', 'unknown']
+  417:       ),
+  418:       maintenanceSelect(
+  419:         'Criticality',
+  420:         'درجة الأهمية',
+  421:         'criticality',
+  422:         ['low', 'medium', 'high', 'critical']
+  423:       ),
+  424:       maintenanceSelect(
+  425:         'Maintenance Strategy',
+  426:         'استراتيجية الصيانة',
+  427:         'strategy',
+  428:         ['corrective', 'preventive', 'predictive', 'condition_based', 'risk_based']
+  429:       ),
+  430:       maintenanceText('Last Inspection', 'آخر فحص', 'lastInspectionAt', true),
+  431:       maintenanceText('Next Inspection', 'الفحص القادم', 'nextInspectionAt', true),
+  432:       maintenanceText('Maintenance Team', 'فريق الصيانة', 'maintenanceTeamId'),
+  433:       maintenanceText('Service Contract', 'عقد الخدمة', 'serviceContractId')
+  434:     ]);
+  435:   const renderEditableLocation = () => {
+  436:     const selectedLocation = snapshot.locations.find(
+  437:       (item) => item.id === draft?.locationId
+  438:     );
+  439: 
+  440:     const availableFacilities = snapshot.facilities.filter(
+  441:       (item) => item.active
+  442:     );
+  443: 
+  444:     const availableLocations = snapshot.locations.filter(
+  445:       (item) =>
+  446:         item.active &&
+  447:         item.facilityId === draft?.facilityId
+  448:     );
+  449: 
+  450:     return fields([
+  451:       <TextField
+  452:         select
+  453:         fullWidth
+  454:         label={ar ? 'المنشأة' : 'Facility'}
+  455:         value={draft?.facilityId ?? ''}
+  456:         onChange={(event) =>
+  457:           setDraft((current) =>
+  458:             current
+  459:               ? {
+  460:                   ...current,
+  461:                   facilityId: event.target.value,
+  462:                   locationId: ''
+  463:                 }
+  464:               : current
+  465:           )
+  466:         }
+  467:       >
+  468:         {availableFacilities.map((item) => (
+  469:           <MenuItem key={item.id} value={item.id}>
+  470:             {item.name}
+  471:           </MenuItem>
+  472:         ))}
+  473:       </TextField>,
+  474:       <TextField
+  475:         select
+  476:         fullWidth
+  477:         disabled={!draft?.facilityId}
+  478:         label={ar ? 'الموقع' : 'Location'}
+  479:         value={draft?.locationId ?? ''}
+  480:         onChange={(event) =>
+  481:           setDraft((current) =>
+  482:             current
+  483:               ? {
+  484:                   ...current,
+  485:                   locationId: event.target.value
+  486:                 }
+  487:               : current
+  488:           )
+  489:         }
+  490:       >
+  491:         {availableLocations.map((item) => (
+  492:           <MenuItem key={item.id} value={item.id}>
+  493:             {item.name}
+  494:           </MenuItem>
+  495:         ))}
+  496:       </TextField>,
+  497:       <TextField
+  498:         fullWidth
+  499:         disabled
+  500:         label={ar ? 'مستوى الموقع' : 'Location Level'}
+  501:         value={selectedLocation?.level ?? ''}
+  502:       />,
+  503:       <TextField
+  504:         fullWidth
+  505:         label={ar ? 'موضع التركيب' : 'Installation Position'}
+  506:         value={draft?.installationPosition ?? ''}
+  507:         onChange={(event) =>
+  508:           setDraft((current) =>
+  509:             current
+  510:               ? {
+  511:                   ...current,
+  512:                   installationPosition: event.target.value
+  513:                 }
+  514:               : current
+  515:           )
+  516:         }
+  517:       />,
+  518:       <TextField
+  519:         fullWidth
+  520:         disabled
+  521:         label={ar ? 'معرف الموقع' : 'Registered Location ID'}
+  522:         value={draft?.locationId ?? ''}
+  523:       />
+  524:     ]);
+  525:   };
+  526:   const lifecycleDate = (
+  527:     nameEn: string,
+  528:     nameAr: string,
+  529:     key:
+  530:       | 'acquisitionAt'
+  531:       | 'installedAt'
+  532:       | 'commissionedAt'
+  533:       | 'warrantyExpiresAt'
+  534:       | 'retiredAt'
+  535:   ) => (
+  536:     <TextField
+  537:       fullWidth
+  538:       type="date"
+  539:       label={ar ? nameAr : nameEn}
+  540:       InputLabelProps={{ shrink: true }}
+  541:       value={draft?.[key]?.slice(0, 10) ?? ''}
+  542:       onChange={(event) =>
+  543:         setDraft((current) =>
+  544:           current
+  545:             ? {
+  546:                 ...current,
+  547:                 [key]: event.target.value
+  548:               }
+  549:             : current
+  550:         )
+  551:       }
+  552:     />
+  553:   );
+  554: 
+  555:   const renderEditableLifecycle = () =>
+  556:     fields([
+  557:       lifecycleDate('Acquisition Date', 'تاريخ الشراء', 'acquisitionAt'),
+  558:       lifecycleDate('Installation Date', 'تاريخ التركيب', 'installedAt'),
+  559:       lifecycleDate('Commissioning Date', 'تاريخ التشغيل', 'commissionedAt'),
+  560:       lifecycleDate('Warranty Expiry', 'انتهاء الضمان', 'warrantyExpiresAt'),
+  561:       lifecycleDate('Retirement Date', 'تاريخ الاستبعاد', 'retiredAt'),
+  562:       <TextField
+  563:         fullWidth
+  564:         disabled
+  565:         label={ar ? 'تاريخ التسجيل' : 'Created At'}
+  566:         InputLabelProps={{ shrink: true }}
+  567:         value={draft?.createdAt ?? ''}
+  568:       />,
+  569:       <TextField
+  570:         fullWidth
+  571:         disabled
+  572:         label={ar ? 'آخر تحديث' : 'Updated At'}
+  573:         InputLabelProps={{ shrink: true }}
+  574:         value={draft?.updatedAt ?? ''}
+  575:       />
+  576:     ]);
+  577:   const specificationValidation = (
+  578:     value: AssetRecord['specifications'][string] | undefined,
+  579:     dataType: 'text' | 'number' | 'boolean' | 'date' | 'select',
+  580:     required: boolean,
+  581:     options: string[] = []
+  582:   ): string => {
+  583:     const missing =
+  584:       value === undefined ||
+  585:       value === null ||
+  586:       (typeof value === 'string' && value.trim() === '');
+  587: 
+  588:     if (missing) {
+  589:       return required
+  590:         ? (ar ? 'هذه الخاصية مطلوبة' : 'This attribute is required.')
+  591:         : '';
+  592:     }
+  593: 
+  594:     if (dataType === 'number') {
+  595:       if (typeof value !== 'number' || !Number.isFinite(value)) {
+  596:         return ar ? 'يجب إدخال رقم صالح' : 'Enter a valid number.';
+  597:       }
+  598:     }
+  599: 
+  600:     if (dataType === 'boolean' && typeof value !== 'boolean') {
+  601:       return ar ? 'يجب تحديد نعم أو لا' : 'Select Yes or No.';
+  602:     }
+  603: 
+  604:     if (dataType === 'date') {
+  605:       if (
+  606:         typeof value !== 'string' ||
+  607:         !/^\d{4}-\d{2}-\d{2}$/.test(value) ||
+  608:         !Number.isFinite(Date.parse(value)) ||
+  609:         new Date(value).toISOString().slice(0, 10) !== value
+  610:       ) {
+  611:         return ar ? 'تاريخ غير صالح' : 'Invalid date.';
+  612:       }
+  613:     }
+  614: 
+  615:     if (dataType === 'select') {
+  616:       if (typeof value !== 'string') {
+  617:         return ar ? 'قيمة غير صالحة' : 'Invalid selection.';
+  618:       }
+  619: 
+  620:       if (!options.includes(value)) {
+  621:         return ar
+  622:           ? 'قيمة تاريخية غير موجودة في الخيارات الحالية'
+  623:           : 'Historical value is not in the current options.';
+  624:       }
+  625:     }
+  626: 
+  627:     if (dataType === 'text' && typeof value !== 'string') {
+  628:       return ar ? 'يجب إدخال نص' : 'Enter a text value.';
+  629:     }
+  630: 
+  631:     return '';
+  632:   };
+  633:   const renderCustomSpecifications = (
+  634:     templateKeys: string[]
+  635:   ) => {
+  636:     const specifications = draft?.specifications ?? {};
+  637: 
+  638:     const customEntries = Object.entries(specifications).filter(
+  639:       ([key]) => !templateKeys.includes(key)
+  640:     );
+  641: 
+  642:     const addCustomSpecification = () => {
+  643:       const key = newSpecificationKey.trim();
+  644: 
+  645:       if (!key) {
+  646:         setSpecificationError(
+  647:           ar ? 'اسم الخاصية مطلوب' : 'Attribute name is required.'
+  648:         );
+  649:         return;
+  650:       }
+  651: 
+  652:       const existingKeys = Object.keys(specifications);
+  653: 
+  654:       if (
+  655:         existingKeys.some(
+  656:           (item) => item.toLowerCase() === key.toLowerCase()
+  657:         ) ||
+  658:         templateKeys.some(
+  659:           (item) => item.toLowerCase() === key.toLowerCase()
+  660:         )
+  661:       ) {
+  662:         setSpecificationError(
+  663:           ar ? 'اسم الخاصية موجود بالفعل' : 'Attribute already exists.'
+  664:         );
+  665:         return;
+  666:       }
+  667: 
+  668:       setDraft((current) =>
+  669:         current
+  670:           ? {
+  671:               ...current,
+  672:               specifications: {
+  673:                 ...current.specifications,
+  674:                 [key]: ''
+  675:               }
+  676:             }
+  677:           : current
+  678:       );
+  679: 
+  680:       setNewSpecificationKey('');
+  681:       setSpecificationError('');
+  682:     };
+  683: 
+  684:     const updateCustomSpecification = (
+  685:       key: string,
+  686:       value: string | number | boolean | null
+  687:     ) => {
+  688:       setDraft((current) =>
+  689:         current
+  690:           ? {
+  691:               ...current,
+  692:               specifications: {
+  693:                 ...current.specifications,
+  694:                 [key]: value
+  695:               }
+  696:             }
+  697:           : current
+  698:       );
+  699:     };
+  700: 
+  701:     const removeCustomSpecification = (key: string) => {
+  702:       const confirmed = window.confirm(
+  703:         ar
+  704:           ? `هل تريد حذف الخاصية "${key}"؟`
+  705:           : `Remove attribute "${key}"?`
+  706:       );
+  707: 
+  708:       if (!confirmed) return;
+  709: 
+  710:       setDraft((current) => {
+  711:         if (!current) return current;
+  712: 
+  713:         const nextSpecifications = {
+  714:           ...current.specifications
+  715:         };
+  716: 
+  717:         delete nextSpecifications[key];
+  718: 
+  719:         return {
+  720:           ...current,
+  721:           specifications: nextSpecifications
+  722:         };
+  723:       });
+  724:     };
+  725: 
+  726:     return (
+  727:       <Stack spacing={2}>
+  728:         <Typography variant="subtitle2">
+  729:           {ar ? 'الخصائص الفنية الإضافية' : 'Additional Technical Attributes'}
+  730:         </Typography>
+  731: 
+  732:         {customEntries.map(([key, value]) => (
+  733:           <Stack
+  734:             key={key}
+  735:             direction={{ xs: 'column', sm: 'row' }}
+  736:             spacing={1}
+  737:             alignItems={{ sm: 'center' }}
+  738:           >
+  739:             {typeof value === 'boolean' ? (
+  740:               <TextField
+  741:                 select
+  742:                 fullWidth
+  743:                 label={key}
+  744:                 value={String(value)}
+  745:                 onChange={(event) =>
+  746:                   updateCustomSpecification(
+  747:                     key,
+  748:                     event.target.value === 'true'
+  749:                   )
+  750:                 }
+  751:               >
+  752:                 <MenuItem value="true">
+  753:                   {ar ? 'نعم' : 'Yes'}
+  754:                 </MenuItem>
+  755:                 <MenuItem value="false">
+  756:                   {ar ? 'لا' : 'No'}
+  757:                 </MenuItem>
+  758:               </TextField>
+  759:             ) : (
+  760:               <TextField
+  761:                 fullWidth
+  762:                 type={typeof value === 'number' ? 'number' : 'text'}
+  763:                 label={key}
+  764:                 value={value ?? ''}
+  765:                 error={
+  766:                   typeof value === 'number' &&
+  767:                   !Number.isFinite(value)
+  768:                 }
+  769:                 helperText={
+  770:                   typeof value === 'number' &&
+  771:                   !Number.isFinite(value)
+  772:                     ? (ar ? 'رقم غير صالح' : 'Invalid number.')
+  773:                     : ''
+  774:                 }
+  775:                 onChange={(event) => {
+  776:                   const next = event.target.value;
+  777:                   if (typeof value === 'number') {
+  778:                     if (next === '') {
+  779:                       updateCustomSpecification(key, null);
+  780:                     } else {
+  781:                       const parsed = Number(next);
+  782:                       if (Number.isFinite(parsed)) {
+  783:                         updateCustomSpecification(key, parsed);
+  784:                       }
+  785:                     }
+  786:                   } else {
+  787:                     updateCustomSpecification(key, next);
+  788:                   }
+  789:                 }}
+  790:               />
+  791:             )}
+  792:             <Button
+  793:               color="error"
+  794:               variant="outlined"
+  795:               onClick={() => removeCustomSpecification(key)}
+  796:             >
+  797:               {ar ? 'حذف' : 'Remove'}
+  798:             </Button>
+  799:           </Stack>
+  800:         ))}
+  801: 
+  802:         <Stack
+  803:           direction={{ xs: 'column', sm: 'row' }}
+  804:           spacing={1}
+  805:           alignItems={{ sm: 'flex-start' }}
+  806:         >
+  807:           <TextField
+  808:             fullWidth
+  809:             label={ar ? 'اسم الخاصية الجديدة' : 'New Attribute Name'}
+  810:             value={newSpecificationKey}
+  811:             error={Boolean(specificationError)}
+  812:             helperText={specificationError}
+  813:             onChange={(event) => {
+  814:               setNewSpecificationKey(event.target.value);
+  815:               setSpecificationError('');
+  816:             }}
+  817:           />
+  818:           <Button
+  819:             variant="outlined"
+  820:             onClick={addCustomSpecification}
+  821:           >
+  822:             {ar ? 'إضافة خاصية' : 'Add Attribute'}
+  823:           </Button>
+  824:         </Stack>
+  825:       </Stack>
+  826:     );
+  827:   };
+  828:   const renderEditableTechnical = () => {
+  829:     const selectedType = snapshot.assetTypes.find(
+  830:       (item) => item.id === draft?.assetTypeId
+  831:     );
+  832: 
+  833:     const selectedTemplate = snapshot.specificationTemplates.find(
+  834:       (item) =>
+  835:         item.id === selectedType?.specificationTemplateId &&
+  836:         item.categoryId === draft?.categoryId
+  837:     );
+  838: 
+  839:     if (!selectedTemplate) {
+  840:       return (
+  841:         <Stack spacing={2}>
+  842:           <Typography color="text.secondary">
+  843:             {ar
+  844:               ? 'لا يوجد قالب مواصفات مسجل لهذا النوع من المعدات'
+  845:               : 'No specification template is registered for this equipment type.'}
+  846:           </Typography>
+  847:           {renderCustomSpecifications([])}
+  848:         </Stack>
+  849:       );
+  850:     }
+  851: 
+  852:     return (
+  853:       <Stack spacing={2}>
+  854:         {fields(
+  855:       selectedTemplate.fields.map((definition) => {
+  856:         const currentValue = draft?.specifications[definition.key] ?? '';
+  857:         const validationMessage = specificationValidation(
+  858:           draft?.specifications[definition.key],
+  859:           definition.dataType,
+  860:           definition.required,
+  861:           definition.options ?? []
+  862:         );
+  863:         const label = ar ? definition.labelAr : definition.labelEn;
+  864:         const fullLabel = definition.unit
+  865:           ? `${label} (${definition.unit})`
+  866:           : label;
+  867: 
+  868:         const updateValue = (value: string | number | boolean | null) => {
+  869:           setDraft((current) =>
+  870:             current
+  871:               ? {
+  872:                   ...current,
+  873:                   specifications: {
+  874:                     ...current.specifications,
+  875:                     [definition.key]: value
+  876:                   }
+  877:                 }
+  878:               : current
+  879:           );
+  880:         };
+  881: 
+  882:         if (definition.dataType === 'boolean') {
+  883:           return (
+  884:             <TextField
+  885:               key={definition.key}
+  886:               select
+  887:               fullWidth
+  888:               required={definition.required}
+  889:               label={fullLabel}
+  890:               error={Boolean(validationMessage)}
+  891:               helperText={validationMessage}
+  892:               value={
+  893:                 currentValue === true
+  894:                   ? 'true'
+  895:                   : currentValue === false
+  896:                   ? 'false'
+  897:                   : ''
+  898:               }
+  899:               onChange={(event) =>
+  900:                 updateValue(
+  901:                   event.target.value === ''
+  902:                     ? null
+  903:                     : event.target.value === 'true'
+  904:                 )
+  905:               }
+  906:             >
+  907:               <MenuItem value="">
+  908:                 {ar ? 'غير محدد' : 'Not specified'}
+  909:               </MenuItem>
+  910:               <MenuItem value="true">
+  911:                 {ar ? 'نعم' : 'Yes'}
+  912:               </MenuItem>
+  913:               <MenuItem value="false">
+  914:                 {ar ? 'لا' : 'No'}
+  915:               </MenuItem>
+  916:             </TextField>
+  917:           );
+  918:         }
+  919: 
+  920:         if (definition.dataType === 'select') {
+  921:           return (
+  922:             <TextField
+  923:               key={definition.key}
+  924:               select
+  925:               fullWidth
+  926:               required={definition.required}
+  927:               label={fullLabel}
+  928:               error={Boolean(validationMessage)}
+  929:               helperText={validationMessage}
+  930:               value={String(currentValue)}
+  931:               onChange={(event) => updateValue(event.target.value)}
+  932:             >
+  933:               <MenuItem value="">
+  934:                 {ar ? 'اختر قيمة' : 'Select value'}
+  935:               </MenuItem>
+  936:               {typeof currentValue === 'string' &&
+  937:                 currentValue !== '' &&
+  938:                 !(definition.options ?? []).includes(currentValue) && (
+  939:                   <MenuItem value={currentValue}>
+  940:                     {currentValue} ({ar ? 'قيمة تاريخية' : 'Historical value'})
+  941:                   </MenuItem>
+  942:                 )}
+  943:               {(definition.options ?? []).map((option) => (
+  944:                 <MenuItem key={option} value={option}>
+  945:                   {option}
+  946:                 </MenuItem>
+  947:               ))}
+  948:             </TextField>
+  949:           );
+  950:         }
+  951: 
+  952:         if (definition.dataType === 'number') {
+  953:           return (
+  954:             <TextField
+  955:               key={definition.key}
+  956:               fullWidth
+  957:               type="number"
+  958:               required={definition.required}
+  959:               label={fullLabel}
+  960:               error={Boolean(validationMessage)}
+  961:               helperText={validationMessage}
+  962:               value={currentValue ?? ''}
+  963:               onChange={(event) => {
+  964:                 const value = event.target.value;
+  965:                 updateValue(value === '' ? null : Number(value));
+  966:               }}
+  967:             />
+  968:           );
+  969:         }
+  970: 
+  971:         return (
+  972:           <TextField
+  973:             key={definition.key}
+  974:             fullWidth
+  975:             type={definition.dataType === 'date' ? 'date' : 'text'}
+  976:             required={definition.required}
+  977:             label={fullLabel}
+  978:             error={Boolean(validationMessage)}
+  979:             helperText={validationMessage}
+  980:             InputLabelProps={{
+  981:               shrink: definition.dataType === 'date' || undefined
+  982:             }}
+  983:             value={
+  984:               definition.dataType === 'date'
+  985:                 ? String(currentValue).slice(0, 10)
+  986:                 : String(currentValue)
+  987:             }
+  988:             onChange={(event) => updateValue(event.target.value)}
+  989:           />
+  990:         );
+  991:       })
+  992:         )}
+  993:         {renderCustomSpecifications(
+  994:           selectedTemplate.fields.map((item) => item.key)
+  995:         )}
+  996:       </Stack>
+  997:     );
+  998:   };
+  999:   const renderSection = (record: AssetRecord) => {
+ 1000:     switch (section) {
+ 1001:       case 'general':
+ 1002:         if (mode !== 'view') {
+ 1003:           return renderEditableGeneral();
+ 1004:         }
+ 1005: 
+ 1006:         return fields([
+ 1007:           field('Asset Code', 'كود الأصل', record.code),
+ 1008:           field('Asset Name', 'اسم الأصل', record.name),
+ 1009:           field('Arabic Name', 'الاسم بالعربية', record.nameAr),
+ 1010:           field('Description', 'الوصف', record.description),
+ 1011:           field('Category', 'التصنيف',
+ 1012:             category ? (ar ? category.nameAr : category.nameEn) : undefined),
+ 1013:           field('Equipment Type', 'نوع المعدة',
+ 1014:             assetType ? (ar ? assetType.nameAr : assetType.nameEn) : undefined),
+ 1015:           field('Manufacturer', 'الشركة المصنعة', record.manufacturer),
+ 1016:           field('Model', 'الموديل', record.model),
+ 1017:           field('Serial Number', 'الرقم المسلسل', record.serialNumber),
+ 1018:           field('Supplier Reference', 'مرجع المورد', record.supplierId)
+ 1019:         ]);
+ 1020: 
+ 1021:       case 'technical': {
+ 1022:         if (mode !== 'view') {
+ 1023:           return renderEditableTechnical();
+ 1024:         }
+ 1025: 
+ 1026:         const entries = Object.entries(record.specifications);
+ 1027:         return entries.length
+ 1028:           ? fields(entries.map(([key, value]) => field(key, key, value)))
+ 1029:           : <Typography color="text.secondary">{t.missing}</Typography>;
+ 1030:       }
+ 1031: 
+ 1032:       case 'maintenance':
+ 1033:         if (mode !== 'view') {
+ 1034:           return renderEditableMaintenance();
+ 1035:         }
+ 1036: 
+ 1037:         return fields([
+ 1038:           field('Lifecycle State', 'حالة دورة الحياة', record.lifecycleState),
+ 1039:           field('Condition', 'الحالة الفنية', record.maintenance.condition),
+ 1040:           field('Criticality', 'درجة الأهمية', record.maintenance.criticality),
+ 1041:           field('Maintenance Strategy', 'استراتيجية الصيانة',
+ 1042:             record.maintenance.strategy),
+ 1043:           field('Last Inspection', 'آخر فحص',
+ 1044:             record.maintenance.lastInspectionAt),
+ 1045:           field('Next Inspection', 'الفحص القادم',
+ 1046:             record.maintenance.nextInspectionAt),
+ 1047:           field('Maintenance Team', 'فريق الصيانة',
+ 1048:             record.maintenance.maintenanceTeamId),
+ 1049:           field('Service Contract', 'عقد الخدمة',
+ 1050:             record.maintenance.serviceContractId)
+ 1051:         ]);
+ 1052: 
+ 1053:       case 'location':
+ 1054:         if (mode !== 'view') {
+ 1055:           return renderEditableLocation();
+ 1056:         }
+ 1057: 
+ 1058:         return fields([
+ 1059:           field('Facility', 'المنشأة', facility?.name),
+ 1060:           field('Location', 'الموقع', location?.name),
+ 1061:           field('Location Level', 'مستوى الموقع', location?.level),
+ 1062:           field('Installation Position', 'موضع التركيب',
+ 1063:             record.installationPosition),
+ 1064:           field('Registered Location ID', 'معرف الموقع',
+ 1065:             record.locationId)
+ 1066:         ]);
+ 1067: 
+ 1068:       case 'lifecycle':
+ 1069:         if (mode !== 'view') {
+ 1070:           return renderEditableLifecycle();
+ 1071:         }
+ 1072: 
+ 1073:         return fields([
+ 1074:           field('Acquisition Date', 'تاريخ الشراء', record.acquisitionAt),
+ 1075:           field('Installation Date', 'تاريخ التركيب', record.installedAt),
+ 1076:           field('Commissioning Date', 'تاريخ التشغيل', record.commissionedAt),
+ 1077:           field('Warranty Expiry', 'انتهاء الضمان', record.warrantyExpiresAt),
+ 1078:           field('Retirement Date', 'تاريخ الاستبعاد', record.retiredAt),
+ 1079:           field('Created At', 'تاريخ التسجيل', record.createdAt),
+ 1080:           field('Updated At', 'آخر تحديث', record.updatedAt)
+ 1081:         ]);
+ 1082: 
+ 1083:       case 'documents':
+ 1084:         return (
+ 1085:           <Typography color="text.secondary">
+ 1086:             {ar
+ 1087:               ? 'لم يتم ربط مستندات بهذا الأصل بعد.'
+ 1088:               : 'No documents are linked to this asset yet.'}
+ 1089:           </Typography>
+ 1090:         );
+ 1091: 
+ 1092:       case 'relationships':
+ 1093:         return fields([
+ 1094:           field('Parent Asset ID', 'الأصل الرئيسي', record.parentAssetId),
+ 1095:           field('Asset ID', 'معرف الأصل', record.id)
+ 1096:         ]);
+ 1097:     }
+ 1098:   };
+ 1099: 
+ 1100:   return (
+ 1101:     <Dialog
+ 1102:       open={open}
+ 1103:       onClose={onClose}
+ 1104:       fullWidth
+ 1105:       maxWidth="lg"
+ 1106:       PaperProps={{
+ 1107:         sx: { height: 'min(88vh, 850px)' }
+ 1108:       }}
+ 1109:     >
+ 1110:       <DialogTitle dir={ar ? 'rtl' : 'ltr'}>
+ 1111:         <Stack spacing={1}>
+ 1112:           <Typography variant="h5" fontWeight={700}>
+ 1113:             {modeLabel}
+ 1114:           </Typography>
+ 1115:           <Typography variant="body2" color="text.secondary">
+ 1116:             {asset ? `${asset.code} - ${asset.name}` : t.noAsset}
+ 1117:           </Typography>
+ 1118:           <Chip
+ 1119:             label={mode === 'view' ? t.readOnly : modeNotice}
+ 1120:             size="small"
+ 1121:             variant="outlined"
+ 1122:             sx={{ alignSelf: 'flex-start' }}
+ 1123:           />
+ 1124:         </Stack>
+ 1125:       </DialogTitle>
+ 1126: 
+ 1127:       <Divider />
+ 1128: 
+ 1129:       <DialogContent dividers dir={ar ? 'rtl' : 'ltr'}>
+ 1130:         <Stack spacing={2}>
+ 1131:           <Box
+ 1132:             sx={{
+ 1133:               display: 'flex',
+ 1134:               gap: 1,
+ 1135:               flexWrap: 'wrap'
+ 1136:             }}
+ 1137:           >
+ 1138:             {sections.map((item) => (
+ 1139:               <Button
+ 1140:                 key={item}
+ 1141:                 size="small"
+ 1142:                 variant={section === item ? 'contained' : 'outlined'}
+ 1143:                 onClick={() => setSection(item)}
+ 1144:               >
+ 1145:                 {t[item]}
+ 1146:               </Button>
+ 1147:             ))}
+ 1148:           </Box>
+ 1149: 
+ 1150:           <Divider />
+ 1151: 
+ 1152:           {activeRecord
+ 1153:             ? renderSection(activeRecord)
+ 1154:             : <Typography>{t.noAsset}</Typography>}
+ 1155:         </Stack>
+ 1156:       </DialogContent>
+ 1157: 
+ 1158:       <DialogActions dir={ar ? 'rtl' : 'ltr'}>
+ 1159:         <Button onClick={onClose}>{t.close}</Button>
+ 1160:       </DialogActions>
+ 1161:     </Dialog>
+ 1162:   );
+ 1163: }
+
+========================================
+FILE: src\smartcmms\modules\assets\AssetsPage.tsx
+SHA256: BE10E7E2267662514A9718A2361E60C3804DF995D1C083D125817ABF17B63F28
+========================================
+    1: import React, { useMemo, useState } from 'react';
+    2: import {
+    3:   Box, Button, Chip, Dialog, DialogActions,
+    4:   DialogContent, DialogTitle, FormControl,
+    5:   InputLabel, MenuItem, Paper, Select,
+    6:   Stack, Table, TableBody, TableCell,
+    7:   TableContainer, TableHead, TableRow,
+    8:   TextField, Typography
+    9: } from '@mui/material';
+   10: import { useTranslation } from 'react-i18next';
+   11: import { useAssetRegistry } from './domain/AssetRegistryProvider';
+   12: import type { AssetRecord } from './domain/asset.types';
+   13: import AssetDefinitionWorkspace, { type AssetDefinitionMode } from './AssetDefinitionWorkspace';
+   14: 
+   15: type AssetStatus = 'active' | 'maintenance' | 'retired';
+   16: 
+   17: interface Asset {
+   18:   id: string;
+   19:   name: string;
+   20:   code: string;
+   21:   location: string;
+   22:   status: AssetStatus;
+   23: }
+   24: 
+   25: const labels = {
+   26:   en: {
+   27:     title: 'Asset Management',
+   28:     description: 'Manage and track maintenance assets',
+   29:     add: 'Add Asset',
+   30:     search: 'Search assets',
+   31:     code: 'Asset Code',
+   32:     name: 'Asset Name',
+   33:     location: 'Location',
+   34:     status: 'Status',
+   35:     actions: 'Actions',
+   36:     edit: 'Edit',
+   37:     delete: 'Delete',
+   38:     save: 'Save',
+   39:     cancel: 'Cancel',
+   40:     all: 'All',
+   41:     active: 'Active',
+   42:     maintenance: 'Under Maintenance',
+   43:     retired: 'Retired',
+   44:     required: 'Asset code and name are required',
+   45:     duplicate: 'Asset code already exists',
+   46:     empty: 'No assets found',
+   47:     demo: 'Standalone demo - data is stored in memory only'
+   48:   },
+   49:   ar: {
+   50:     title: 'إدارة الأصول',
+   51:     description: 'إدارة ومتابعة الأصول الخاضعة للصيانة',
+   52:     add: 'إضافة أصل',
+   53:     search: 'البحث عن الأصول',
+   54:     code: 'كود الأصل',
+   55:     name: 'اسم الأصل',
+   56:     location: 'الموقع',
+   57:     status: 'الحالة',
+   58:     actions: 'الإجراءات',
+   59:     edit: 'تعديل',
+   60:     delete: 'حذف',
+   61:     save: 'حفظ',
+   62:     cancel: 'إلغاء',
+   63:     all: 'الكل',
+   64:     active: 'نشط',
+   65:     maintenance: 'تحت الصيانة',
+   66:     retired: 'مستبعد',
+   67:     required: 'كود الأصل واسمه مطلوبان',
+   68:     duplicate: 'كود الأصل مستخدم بالفعل',
+   69:     empty: 'لا توجد أصول مطابقة',
+   70:     demo: 'نسخة تجريبية مستقلة - البيانات محفوظة مؤقتاً في الذاكرة'
+   71:   }
+   72: };
+   73: 
+   74: const emptyAsset: Asset = {
+   75:   id: '',
+   76:   code: '',
+   77:   name: '',
+   78:   location: '',
+   79:   status: 'active'
+   80: };
+   81: 
+   82: export default function AssetsPage() {
+   83:   const { i18n } = useTranslation();
+   84:   const language = i18n.language.toLowerCase().startsWith('ar')
+   85:     ? 'ar'
+   86:     : 'en';
+   87:   const t = labels[language];
+   88: 
+   89:   const {
+   90:     snapshot,
+   91:     createAsset,
+   92:     updateAsset,
+   93:     deleteAsset
+   94:   } = useAssetRegistry();
+   95: 
+   96:   const assets: Asset[] = snapshot.assets.map((record) => {
+   97:     const location = snapshot.locations.find(
+   98:       (item) => item.id === record.locationId
+   99:     );
+  100: 
+  101:     return {
+  102:       id: record.id,
+  103:       code: record.code,
+  104:       name: record.name,
+  105:       location: location?.name || '',
+  106:       status:
+  107:         record.lifecycleState === 'retired' ||
+  108:         record.lifecycleState === 'disposed'
+  109:           ? 'retired'
+  110:           : record.lifecycleState === 'out_of_service'
+  111:           ? 'maintenance'
+  112:           : 'active'
+  113:     };
+  114:   });
+  115:   const [search, setSearch] = useState('');
+  116:   const [filter, setFilter] = useState('all');
+  117:   const [editing, setEditing] = useState<Asset | null>(null);
+  118:   const [error, setError] = useState('');
+  119:   const [definitionAssetId, setDefinitionAssetId] = useState<string | null>(null);
+  120:   const [definitionOpen, setDefinitionOpen] = useState(false);
+  121:   const [definitionMode, setDefinitionMode] = useState<AssetDefinitionMode>('view');
+  122: 
+  123:   const openDefinition = (
+  124:     assetId: string | null,
+  125:     mode: AssetDefinitionMode = 'view'
+  126:   ) => {
+  127:     if (mode === 'edit' && !snapshot.assets.some((item) => item.id === assetId)) {
+  128:       return;
+  129:     }
+  130:     setDefinitionMode(mode);
+  131:     setDefinitionAssetId(mode === 'create' ? null : assetId);
+  132:     setDefinitionOpen(true);
+  133:   };
+  134: 
+  135:   const filteredAssets = useMemo(() => {
+  136:     const query = search.trim().toLowerCase();
+  137: 
+  138:     return assets.filter((asset) => {
+  139:       const matchesSearch =
+  140:         asset.name.toLowerCase().includes(query) ||
+  141:         asset.code.toLowerCase().includes(query) ||
+  142:         asset.location.toLowerCase().includes(query);
+  143: 
+  144:       return matchesSearch &&
+  145:         (filter === 'all' || asset.status === filter);
+  146:     });
+  147:   }, [assets, search, filter]);
+  148: 
+  149:   const saveAsset = () => {
+  150:     if (!editing) return;
+  151: 
+  152:     const code = editing.code.trim();
+  153:     const name = editing.name.trim();
+  154: 
+  155:     if (!code || !name) {
+  156:       setError(t.required);
+  157:       return;
+  158:     }
+  159: 
+  160:     const duplicate = snapshot.assets.some(
+  161:       (asset) =>
+  162:         asset.code.toLowerCase() === code.toLowerCase() &&
+  163:         asset.id !== editing.id
+  164:     );
+  165: 
+  166:     if (duplicate) {
+  167:       setError(t.duplicate);
+  168:       return;
+  169:     }
+  170: 
+  171:     const location = snapshot.locations.find(
+  172:       (item) => item.id === editing.location
+  173:     );
+  174: 
+  175:     if (!location || !location.active) {
+  176:       setError(
+  177:         language === 'ar'
+  178:           ? 'يجب اختيار موقع مسجل'
+  179:           : 'A registered location must be selected'
+  180:       );
+  181:       return;
+  182:     }
+  183: 
+  184:     const existing = snapshot.assets.find(
+  185:       (asset) => asset.id === editing.id
+  186:     );
+  187: 
+  188:     const timestamp = new Date().toISOString();
+  189: 
+  190:     const lifecycleState: AssetRecord['lifecycleState'] =
+  191:       editing.status === 'retired'
+  192:         ? 'retired'
+  193:         : editing.status === 'maintenance'
+  194:         ? 'out_of_service'
+  195:         : 'in_service';
+  196: 
+  197:     const record: AssetRecord = existing
+  198:       ? {
+  199:           ...existing,
+  200:           code,
+  201:           name,
+  202:           locationId: location.id,
+  203:           facilityId: location.facilityId,
+  204:           lifecycleState,
+  205:           updatedAt: timestamp
+  206:         }
+  207:       : {
+  208:           id: `asset-${Date.now()}-${Math.random()
+  209:             .toString(36).slice(2)}`,
+  210:           code,
+  211:           name,
+  212:           categoryId: 'UNCLASSIFIED',
+  213:           assetTypeId: 'UNCLASSIFIED',
+  214:           facilityId: location.facilityId,
+  215:           locationId: location.id,
+  216:           lifecycleState,
+  217:           maintenance: {
+  218:             strategy: 'corrective',
+  219:             criticality: 'medium',
+  220:             condition: 'unknown'
+  221:           },
+  222:           specifications: {},
+  223:           createdAt: timestamp,
+  224:           updatedAt: timestamp
+  225:         };
+  226: 
+  227:     if (existing) {
+  228:       updateAsset(record);
+  229:     } else {
+  230:       createAsset(record);
+  231:     }
+  232: 
+  233:     setEditing(null);
+  234:     setError('');
+  235:   };
+  236:   return (
+  237:     <Box sx={{ p: 3 }}>
+  238:       <Stack
+  239:         direction="row"
+  240:         justifyContent="space-between"
+  241:         alignItems="center"
+  242:         spacing={2}
+  243:         sx={{ mb: 3 }}
+  244:       >
+  245:         <Box>
+  246:           <Typography variant="h4">{t.title}</Typography>
+  247:           <Typography color="text.secondary">
+  248:             {t.description}
+  249:           </Typography>
+  250:         </Box>
+  251: 
+  252:         <Stack direction="row" spacing={1} flexWrap="wrap">
+  253: 
+  254:           <Button
+  255:             variant="outlined"
+  256:             onClick={() => openDefinition(null, 'create')}
+  257:           >
+  258:             {language === 'ar'
+  259:               ? 'إنشاء أصل بالتعريف الكامل'
+  260:               : 'Create Asset - Full Definition'}
+  261:           </Button>
+  262:           <Button
+  263:             variant="contained"
+  264:             onClick={() => {
+  265:               setEditing({ ...emptyAsset });
+  266:               setError('');
+  267:             }}
+  268:           >
+  269:             {t.add}
+  270:           </Button>
+  271:         </Stack>
+  272:       </Stack>
+  273: 
+  274:       <Paper sx={{ p: 2 }}>
+  275:         <Stack
+  276:           direction={{ xs: 'column', md: 'row' }}
+  277:           spacing={2}
+  278:           sx={{ mb: 2 }}
+  279:         >
+  280:           <TextField
+  281:             label={t.search}
+  282:             value={search}
+  283:             onChange={(event) => setSearch(event.target.value)}
+  284:             fullWidth
+  285:           />
+  286: 
+  287:           <FormControl sx={{ minWidth: 190 }}>
+  288:             <InputLabel>{t.status}</InputLabel>
+  289:             <Select
+  290:               value={filter}
+  291:               label={t.status}
+  292:               onChange={(event) => setFilter(event.target.value)}
+  293:             >
+  294:               <MenuItem value="all">{t.all}</MenuItem>
+  295:               <MenuItem value="active">{t.active}</MenuItem>
+  296:               <MenuItem value="maintenance">{t.maintenance}</MenuItem>
+  297:               <MenuItem value="retired">{t.retired}</MenuItem>
+  298:             </Select>
+  299:           </FormControl>
+  300:         </Stack>
+  301: 
+  302:         <TableContainer>
+  303:           <Table>
+  304:             <TableHead>
+  305:               <TableRow>
+  306:                 <TableCell>{t.code}</TableCell>
+  307:                 <TableCell>{t.name}</TableCell>
+  308:                 <TableCell>{t.location}</TableCell>
+  309:                 <TableCell>{t.status}</TableCell>
+  310:                 <TableCell>{t.actions}</TableCell>
+  311:               </TableRow>
+  312:             </TableHead>
+  313: 
+  314:             <TableBody>
+  315:               {filteredAssets.map((asset) => (
+  316:                 <TableRow key={asset.id}>
+  317:                   <TableCell>{asset.code}</TableCell>
+  318:                   <TableCell>{asset.name}</TableCell>
+  319:                   <TableCell>{asset.location}</TableCell>
+  320:                   <TableCell>
+  321:                     <Chip
+  322:                       size="small"
+  323:                       label={t[asset.status]}
+  324:                       color={
+  325:                         asset.status === 'active'
+  326:                           ? 'success'
+  327:                           : asset.status === 'maintenance'
+  328:                           ? 'warning'
+  329:                           : 'default'
+  330:                       }
+  331:                     />
+  332:                   </TableCell>
+  333:                   <TableCell>
+  334:                     <Button
+  335:                       size="small"
+  336:                       onClick={() => openDefinition(asset.id, 'view')}
+  337:                     >
+  338:                       {language === 'ar' ? 'التفاصيل' : 'Details'}
+  339:                     </Button>
+  340:                     <Button
+  341:                       size="small"
+  342:                       onClick={() => openDefinition(asset.id, 'edit')}
+  343:                     >
+  344:                       {language === 'ar'
+  345:                         ? 'تعديل التعريف الكامل'
+  346:                         : 'Edit Full Definition'}
+  347:                     </Button>
+  348:                     <Button
+  349:                       size="small"
+  350:                       onClick={() => {
+  351:                         setEditing({
+  352:                           ...asset,
+  353:                           location:
+  354:                             snapshot.assets.find(
+  355:                               (record) => record.id === asset.id
+  356:                             )?.locationId || ''
+  357:                         });
+  358:                         setError('');
+  359:                       }}
+  360:                     >
+  361:                       {t.edit}
+  362:                     </Button>
+  363: 
+  364:                     <Button
+  365:                       size="small"
+  366:                       color="error"
+  367:                       onClick={() =>
+  368:                         deleteAsset(asset.id)
+  369:                       }
+  370:                     >
+  371:                       {t.delete}
+  372:                     </Button>
+  373:                   </TableCell>
+  374:                 </TableRow>
+  375:               ))}
+  376: 
+  377:               {filteredAssets.length === 0 && (
+  378:                 <TableRow>
+  379:                   <TableCell colSpan={5} align="center">
+  380:                     {t.empty}
+  381:                   </TableCell>
+  382:                 </TableRow>
+  383:               )}
+  384:             </TableBody>
+  385:           </Table>
+  386:         </TableContainer>
+  387:       </Paper>
+  388: 
+  389:       <Typography
+  390:         variant="caption"
+  391:         color="text.secondary"
+  392:         sx={{ display: 'block', mt: 2 }}
+  393:       >
+  394:         {t.demo}
+  395:       </Typography>
+  396: 
+  397:       <AssetDefinitionWorkspace
+  398:         open={definitionOpen}
+  399:         mode={definitionMode}
+  400:         assetId={definitionAssetId}
+  401:         onClose={() => setDefinitionOpen(false)}
+  402:       />
+  403: 
+  404:       <Dialog
+  405:         open={editing !== null}
+  406:         onClose={() => setEditing(null)}
+  407:         fullWidth
+  408:         maxWidth="sm"
+  409:       >
+  410:         <DialogTitle>
+  411:           {editing?.id ? t.edit : t.add}
+  412:         </DialogTitle>
+  413: 
+  414:         <DialogContent>
+  415:           {editing && (
+  416:             <Stack spacing={2} sx={{ mt: 1 }}>
+  417:               <TextField
+  418:                 label={t.code}
+  419:                 value={editing.code}
+  420:                 onChange={(event) =>
+  421:                   setEditing({
+  422:                     ...editing,
+  423:                     code: event.target.value
+  424:                   })
+  425:                 }
+  426:               />
+  427: 
+  428:               <TextField
+  429:                 label={t.name}
+  430:                 value={editing.name}
+  431:                 onChange={(event) =>
+  432:                   setEditing({
+  433:                     ...editing,
+  434:                     name: event.target.value
+  435:                   })
+  436:                 }
+  437:               />
+  438: 
+  439:               <TextField
+  440:                 select
+  441:                 label={t.location}
+  442:                 value={editing.location}
+  443:                 onChange={(event) =>
+  444:                   setEditing({
+  445:                     ...editing,
+  446:                     location: event.target.value
+  447:                   })
+  448:                 }
+  449:               >
+  450:                 <MenuItem value="" disabled>
+  451:                   {language === 'ar'
+  452:                     ? 'اختر الموقع'
+  453:                     : 'Select location'}
+  454:                 </MenuItem>
+  455:                 {snapshot.locations
+  456:                   .filter((location) => location.active)
+  457:                   .map((location) => (
+  458:                     <MenuItem
+  459:                       key={location.id}
+  460:                       value={location.id}
+  461:                     >
+  462:                       {location.name}
+  463:                     </MenuItem>
+  464:                   ))}
+  465:               </TextField>
+  466: 
+  467:               <FormControl>
+  468:                 <InputLabel>{t.status}</InputLabel>
+  469:                 <Select
+  470:                   value={editing.status}
+  471:                   label={t.status}
+  472:                   onChange={(event) =>
+  473:                     setEditing({
+  474:                       ...editing,
+  475:                       status: event.target.value as AssetStatus
+  476:                     })
+  477:                   }
+  478:                 >
+  479:                   <MenuItem value="active">{t.active}</MenuItem>
+  480:                   <MenuItem value="maintenance">{t.maintenance}</MenuItem>
+  481:                   <MenuItem value="retired">{t.retired}</MenuItem>
+  482:                 </Select>
+  483:               </FormControl>
+  484: 
+  485:               {error && (
+  486:                 <Typography color="error">{error}</Typography>
+  487:               )}
+  488:             </Stack>
+  489:           )}
+  490:         </DialogContent>
+  491: 
+  492:         <DialogActions>
+  493:           <Button onClick={() => setEditing(null)}>
+  494:             {t.cancel}
+  495:           </Button>
+  496:           <Button variant="contained" onClick={saveAsset}>
+  497:             {t.save}
+  498:           </Button>
+  499:         </DialogActions>
+  500:       </Dialog>
+  501:     </Box>
+  502:   );
+  503: }
+
+========================================
+FILE: src\smartcmms\modules\assets\domain\AssetRegistryProvider.tsx
+SHA256: 49C9F5D3D4500CAF5A0B81F4BFD59AB034ED009AA9CA6131011DCD00258F2AD2
+========================================
+    1: import React, {
+    2:   createContext,
+    3:   useCallback,
+    4:   useContext,
+    5:   useMemo,
+    6:   useState
+    7: } from 'react';
+    8: 
+    9: import type {
+   10:   AssetRecord,
+   11:   AssetCategory,
+   12:   AssetTypeDefinition,
+   13:   AssetSpecificationTemplate
+   14: } from './asset.types';
+   15: import type {
+   16:   FacilityRecord,
+   17:   LocationRecord
+   18: } from './location.types';
+   19: import type { AssetRegistrySnapshot } from './asset.registry';
+   20: 
+   21: export interface AssetRegistryContextValue {
+   22:   snapshot: AssetRegistrySnapshot;
+   23:   createAsset: (asset: AssetRecord) => void;
+   24:   updateAsset: (asset: AssetRecord) => void;
+   25:   deleteAsset: (assetId: string) => void;
+   26:   findAsset: (assetId: string) => AssetRecord | undefined;
+   27:   findLocation: (locationId: string) => LocationRecord | undefined;
+   28:   addCategory: (category: AssetCategory) => void;
+   29:   addAssetType: (assetType: AssetTypeDefinition) => void;
+   30:   addSpecificationTemplate: (template: AssetSpecificationTemplate) => void;
+   31: }
+   32: 
+   33: const now = new Date().toISOString();
+   34: 
+   35: const initialFacilities: FacilityRecord[] = [
+   36:   {
+   37:     id: 'FAC-DEFAULT',
+   38:     code: 'FAC-DEFAULT',
+   39:     name: 'Unassigned Facility',
+   40:     active: true
+   41:   }
+   42: ];
+   43: 
+   44: const initialLocations: LocationRecord[] = [
+   45:   {
+   46:     id: 'LOC-MAIN-BUILDING',
+   47:     code: 'LOC-MAIN-BUILDING',
+   48:     name: 'Main Building',
+   49:     level: 'building',
+   50:     facilityId: 'FAC-DEFAULT',
+   51:     active: true
+   52:   },
+   53:   {
+   54:     id: 'LOC-UTILITY-BUILDING',
+   55:     code: 'LOC-UTILITY-BUILDING',
+   56:     name: 'Utility Building',
+   57:     level: 'building',
+   58:     facilityId: 'FAC-DEFAULT',
+   59:     active: true
+   60:   },
+   61:   {
+   62:     id: 'LOC-MECHANICAL-ROOM',
+   63:     code: 'LOC-MECHANICAL-ROOM',
+   64:     name: 'Mechanical Room',
+   65:     level: 'room',
+   66:     facilityId: 'FAC-DEFAULT',
+   67:     active: true
+   68:   }
+   69: ];
+   70: 
+   71: const initialAssets: AssetRecord[] = [
+   72:   {
+   73:     id: '1',
+   74:     code: 'AST-001',
+   75:     name: 'Air Handling Unit',
+   76:     categoryId: 'HVAC',
+   77:     assetTypeId: 'AHU',
+   78:     lifecycleState: 'in_service',
+   79:     facilityId: 'FAC-DEFAULT',
+   80:     locationId: 'LOC-MAIN-BUILDING',
+   81:     maintenance: {
+   82:       strategy: 'preventive',
+   83:       criticality: 'medium',
+   84:       condition: 'working'
+   85:     },
+   86:     specifications: {},
+   87:     createdAt: now,
+   88:     updatedAt: now
+   89:   },
+   90:   {
+   91:     id: '2',
+   92:     code: 'AST-002',
+   93:     name: 'Emergency Generator',
+   94:     categoryId: 'ELECTRICAL',
+   95:     assetTypeId: 'GENERATOR',
+   96:     lifecycleState: 'out_of_service',
+   97:     facilityId: 'FAC-DEFAULT',
+   98:     locationId: 'LOC-UTILITY-BUILDING',
+   99:     maintenance: {
+  100:       strategy: 'corrective',
+  101:       criticality: 'high',
+  102:       condition: 'under_inspection'
+  103:     },
+  104:     specifications: {},
+  105:     createdAt: now,
+  106:     updatedAt: now
+  107:   },
+  108:   {
+  109:     id: '3',
+  110:     code: 'AST-003',
+  111:     name: 'Water Pump',
+  112:     categoryId: 'MECHANICAL',
+  113:     assetTypeId: 'PUMP',
+  114:     lifecycleState: 'in_service',
+  115:     facilityId: 'FAC-DEFAULT',
+  116:     locationId: 'LOC-MECHANICAL-ROOM',
+  117:     maintenance: {
+  118:       strategy: 'preventive',
+  119:       criticality: 'medium',
+  120:       condition: 'working'
+  121:     },
+  122:     specifications: {},
+  123:     createdAt: now,
+  124:     updatedAt: now
+  125:   }
+  126: ];
+  127: 
+  128: const initialCategories: AssetCategory[] = [
+  129:   {
+  130:     id: 'HVAC',
+  131:     code: 'HVAC',
+  132:     nameEn: 'Heating, Ventilation and Air Conditioning',
+  133:     nameAr: '\u0627\u0644\u062a\u0643\u064a\u064a\u0641 \u0648\u0627\u0644\u062a\u0647\u0648\u064a\u0629'
+  134:   },
+  135:   {
+  136:     id: 'ELECTRICAL',
+  137:     code: 'ELECTRICAL',
+  138:     nameEn: 'Electrical Equipment',
+  139:     nameAr: '\u0627\u0644\u0645\u0639\u062f\u0627\u062a \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064a\u0629'
+  140:   },
+  141:   {
+  142:     id: 'MECHANICAL',
+  143:     code: 'MECHANICAL',
+  144:     nameEn: 'Mechanical Equipment',
+  145:     nameAr: '\u0627\u0644\u0645\u0639\u062f\u0627\u062a \u0627\u0644\u0645\u064a\u0643\u0627\u0646\u064a\u0643\u064a\u0629'
+  146:   }
+  147: ];
+  148: 
+  149: const initialSpecificationTemplates: AssetSpecificationTemplate[] = [
+  150:   {
+  151:     id: 'TPL-AHU',
+  152:     name: 'Air Handling Unit Specifications',
+  153:     categoryId: 'HVAC',
+  154:     fields: [
+  155:       {
+  156:         key: 'airflowCapacity',
+  157:         labelEn: 'Airflow Capacity',
+  158:         labelAr: 'Airflow Capacity',
+  159:         dataType: 'number',
+  160:         unit: 'm3/h',
+  161:         required: false
+  162:       },
+  163:       {
+  164:         key: 'motorPower',
+  165:         labelEn: 'Motor Power',
+  166:         labelAr: 'Motor Power',
+  167:         dataType: 'number',
+  168:         unit: 'kW',
+  169:         required: false
+  170:       },
+  171:       {
+  172:         key: 'filterType',
+  173:         labelEn: 'Filter Type',
+  174:         labelAr: 'Filter Type',
+  175:         dataType: 'text',
+  176:         required: false
+  177:       }
+  178:     ]
+  179:   },
+  180:   {
+  181:     id: 'TPL-GENERATOR',
+  182:     name: 'Generator Specifications',
+  183:     categoryId: 'ELECTRICAL',
+  184:     fields: [
+  185:       {
+  186:         key: 'ratedPower',
+  187:         labelEn: 'Rated Power',
+  188:         labelAr: 'Rated Power',
+  189:         dataType: 'number',
+  190:         unit: 'kW',
+  191:         required: false
+  192:       },
+  193:       {
+  194:         key: 'voltage',
+  195:         labelEn: 'Voltage',
+  196:         labelAr: 'Voltage',
+  197:         dataType: 'number',
+  198:         unit: 'V',
+  199:         required: false
+  200:       },
+  201:       {
+  202:         key: 'fuelType',
+  203:         labelEn: 'Fuel Type',
+  204:         labelAr: 'Fuel Type',
+  205:         dataType: 'select',
+  206:         options: ['diesel', 'natural_gas', 'gasoline', 'other'],
+  207:         required: false
+  208:       }
+  209:     ]
+  210:   },
+  211:   {
+  212:     id: 'TPL-PUMP',
+  213:     name: 'Pump Specifications',
+  214:     categoryId: 'MECHANICAL',
+  215:     fields: [
+  216:       {
+  217:         key: 'flowRate',
+  218:         labelEn: 'Flow Rate',
+  219:         labelAr: 'Flow Rate',
+  220:         dataType: 'number',
+  221:         unit: 'm3/h',
+  222:         required: false
+  223:       },
+  224:       {
+  225:         key: 'head',
+  226:         labelEn: 'Head',
+  227:         labelAr: 'Head',
+  228:         dataType: 'number',
+  229:         unit: 'm',
+  230:         required: false
+  231:       },
+  232:       {
+  233:         key: 'motorPower',
+  234:         labelEn: 'Motor Power',
+  235:         labelAr: 'Motor Power',
+  236:         dataType: 'number',
+  237:         unit: 'kW',
+  238:         required: false
+  239:       }
+  240:     ]
+  241:   }
+  242: ];
+  243: 
+  244: const initialAssetTypes: AssetTypeDefinition[] = [
+  245:   {
+  246:     id: 'AHU',
+  247:     code: 'AHU',
+  248:     categoryId: 'HVAC',
+  249:     nameEn: 'Air Handling Unit',
+  250:     nameAr: 'Air Handling Unit',
+  251:     specificationTemplateId: 'TPL-AHU'
+  252:   },
+  253:   {
+  254:     id: 'GENERATOR',
+  255:     code: 'GENERATOR',
+  256:     categoryId: 'ELECTRICAL',
+  257:     nameEn: 'Generator',
+  258:     nameAr: 'Generator',
+  259:     specificationTemplateId: 'TPL-GENERATOR'
+  260:   },
+  261:   {
+  262:     id: 'PUMP',
+  263:     code: 'PUMP',
+  264:     categoryId: 'MECHANICAL',
+  265:     nameEn: 'Pump',
+  266:     nameAr: 'Pump',
+  267:     specificationTemplateId: 'TPL-PUMP'
+  268:   }
+  269: ];
+  270: 
+  271: function normalized(value: string): string {
+  272:   return value.trim().toLowerCase();
+  273: }
+  274: 
+  275: function assertUniqueClassification(
+  276:   items: Array<{ id: string; code?: string }>,
+  277:   candidate: { id: string; code?: string }
+  278: ): void {
+  279:   if (!candidate.id.trim()) {
+  280:     throw new Error('Classification ID is required');
+  281:   }
+  282: 
+  283:   if (items.some(item =>
+  284:     normalized(item.id) === normalized(candidate.id) ||
+  285:     (
+  286:       candidate.code !== undefined &&
+  287:       item.code !== undefined &&
+  288:       normalized(item.code) === normalized(candidate.code)
+  289:     )
+  290:   )) {
+  291:     throw new Error('Duplicate classification identifier or code');
+  292:   }
+  293: }
+  294: 
+  295: function validateTemplate(
+  296:   template: AssetSpecificationTemplate
+  297: ): void {
+  298:   if (!template.name.trim()) {
+  299:     throw new Error('Template name is required');
+  300:   }
+  301: 
+  302:   const keys = new Set<string>();
+  303: 
+  304:   for (const field of template.fields) {
+  305:     const key = normalized(field.key);
+  306: 
+  307:     if (!key || keys.has(key)) {
+  308:       throw new Error('Duplicate or empty specification key');
+  309:     }
+  310: 
+  311:     if (!field.labelEn.trim() || !field.labelAr.trim()) {
+  312:       throw new Error('Specification labels are required');
+  313:     }
+  314: 
+  315:     if (!['text', 'number', 'boolean', 'date', 'select']
+  316:       .includes(field.dataType)) {
+  317:       throw new Error('Invalid specification data type');
+  318:     }
+  319: 
+  320:     if (field.dataType === 'select') {
+  321:       const options = field.options || [];
+  322:       const normalizedOptions = options.map(normalized);
+  323: 
+  324:       if (
+  325:         !options.length ||
+  326:         normalizedOptions.some(option => !option) ||
+  327:         new Set(normalizedOptions).size !== options.length
+  328:       ) {
+  329:         throw new Error('Invalid select options');
+  330:       }
+  331:     }
+  332: 
+  333:     keys.add(key);
+  334:   }
+  335: }
+  336: const initialSnapshot: AssetRegistrySnapshot = {
+  337:   assets: initialAssets,
+  338:   categories: initialCategories,
+  339:   assetTypes: initialAssetTypes,
+  340:   specificationTemplates: initialSpecificationTemplates,
+  341:   facilities: initialFacilities,
+  342:   locations: initialLocations
+  343: };
+  344: 
+  345: const AssetRegistryContext =
+  346:   createContext<AssetRegistryContextValue | undefined>(undefined);
+  347: 
+  348: export function AssetRegistryProvider({
+  349:   children
+  350: }: {
+  351:   children: React.ReactNode;
+  352: }) {
+  353:   const [snapshot, setSnapshot] =
+  354:     useState<AssetRegistrySnapshot>(initialSnapshot);
+  355: 
+  356:   const createAsset = useCallback((asset: AssetRecord) => {
+  357:     setSnapshot((current) => {
+  358:       if (
+  359:         current.assets.some(
+  360:           (item) =>
+  361:             item.id === asset.id ||
+  362:             item.code.toLowerCase() === asset.code.toLowerCase()
+  363:         )
+  364:       ) {
+  365:         throw new Error('Duplicate asset identifier or code');
+  366:       }
+  367: 
+  368:       return {
+  369:         ...current,
+  370:         assets: [...current.assets, asset]
+  371:       };
+  372:     });
+  373:   }, []);
+  374: 
+  375:   const updateAsset = useCallback((asset: AssetRecord) => {
+  376:     setSnapshot((current) => ({
+  377:       ...current,
+  378:       assets: current.assets.map((item) =>
+  379:         item.id === asset.id ? asset : item
+  380:       )
+  381:     }));
+  382:   }, []);
+  383: 
+  384:   const addCategory = useCallback((category: AssetCategory) => {
+  385:     setSnapshot(current => {
+  386:       assertUniqueClassification(current.categories, category);
+  387: 
+  388:       if (
+  389:         !category.code.trim() ||
+  390:         !category.nameEn.trim() ||
+  391:         !category.nameAr.trim()
+  392:       ) {
+  393:         throw new Error('Category code and names are required');
+  394:       }
+  395: 
+  396:       if (category.parentCategoryId) {
+  397:         if (category.parentCategoryId === category.id) {
+  398:           throw new Error('Category cannot parent itself');
+  399:         }
+  400: 
+  401:         if (!current.categories.some(
+  402:           item => item.id === category.parentCategoryId
+  403:         )) {
+  404:           throw new Error('Unknown parent category');
+  405:         }
+  406:       }
+  407: 
+  408:       return {
+  409:         ...current,
+  410:         categories: [...current.categories, { ...category }]
+  411:       };
+  412:     });
+  413:   }, []);
+  414: 
+  415:   const addSpecificationTemplate = useCallback(
+  416:     (template: AssetSpecificationTemplate) => {
+  417:       setSnapshot(current => {
+  418:         assertUniqueClassification(
+  419:           current.specificationTemplates,
+  420:           template
+  421:         );
+  422: 
+  423:         if (!current.categories.some(
+  424:           item => item.id === template.categoryId
+  425:         )) {
+  426:           throw new Error('Unknown template category');
+  427:         }
+  428: 
+  429:         validateTemplate(template);
+  430: 
+  431:         return {
+  432:           ...current,
+  433:           specificationTemplates: [
+  434:             ...current.specificationTemplates,
+  435:             {
+  436:               ...template,
+  437:               fields: template.fields.map(field => ({
+  438:                 ...field,
+  439:                 options: field.options ? [...field.options] : undefined
+  440:               }))
+  441:             }
+  442:           ]
+  443:         };
+  444:       });
+  445:     },
+  446:     []
+  447:   );
+  448: 
+  449:   const addAssetType = useCallback((assetType: AssetTypeDefinition) => {
+  450:     setSnapshot(current => {
+  451:       assertUniqueClassification(current.assetTypes, assetType);
+  452: 
+  453:       if (
+  454:         !assetType.code.trim() ||
+  455:         !assetType.nameEn.trim() ||
+  456:         !assetType.nameAr.trim()
+  457:       ) {
+  458:         throw new Error('Asset type code and names are required');
+  459:       }
+  460: 
+  461:       if (!current.categories.some(
+  462:         item => item.id === assetType.categoryId
+  463:       )) {
+  464:         throw new Error('Unknown asset category');
+  465:       }
+  466: 
+  467:       if (assetType.specificationTemplateId) {
+  468:         const template = current.specificationTemplates.find(
+  469:           item => item.id === assetType.specificationTemplateId
+  470:         );
+  471: 
+  472:         if (!template || template.categoryId !== assetType.categoryId) {
+  473:           throw new Error('Invalid asset type template reference');
+  474:         }
+  475:       }
+  476: 
+  477:       return {
+  478:         ...current,
+  479:         assetTypes: [...current.assetTypes, { ...assetType }]
+  480:       };
+  481:     });
+  482:   }, []);
+  483:   const deleteAsset = useCallback((assetId: string) => {
+  484:     setSnapshot((current) => ({
+  485:       ...current,
+  486:       assets: current.assets.filter(
+  487:         (asset) => asset.id !== assetId
+  488:       )
+  489:     }));
+  490:   }, []);
+  491: 
+  492:   const findAsset = useCallback(
+  493:     (assetId: string) =>
+  494:       snapshot.assets.find((asset) => asset.id === assetId),
+  495:     [snapshot.assets]
+  496:   );
+  497: 
+  498:   const findLocation = useCallback(
+  499:     (locationId: string) =>
+  500:       snapshot.locations.find(
+  501:         (location) => location.id === locationId
+  502:       ),
+  503:     [snapshot.locations]
+  504:   );
+  505: 
+  506:   const value = useMemo<AssetRegistryContextValue>(
+  507:     () => ({
+  508:       snapshot,
+  509:       createAsset,
+  510:       updateAsset,
+  511:       deleteAsset,
+  512:       findAsset,
+  513:       findLocation,
+  514:       addCategory,
+  515:       addAssetType,
+  516:       addSpecificationTemplate
+  517:     }),
+  518:     [
+  519:       snapshot,
+  520:       createAsset,
+  521:       updateAsset,
+  522:       deleteAsset,
+  523:       findAsset,
+  524:       findLocation,
+  525:       addCategory,
+  526:       addAssetType,
+  527:       addSpecificationTemplate
+  528:     ]
+  529:   );
+  530: 
+  531:   return (
+  532:     <AssetRegistryContext.Provider value={value}>
+  533:       {children}
+  534:     </AssetRegistryContext.Provider>
+  535:   );
+  536: }
+  537: 
+  538: export function useAssetRegistry(): AssetRegistryContextValue {
+  539:   const context = useContext(AssetRegistryContext);
+  540: 
+  541:   if (!context) {
+  542:     throw new Error(
+  543:       'useAssetRegistry must be used within AssetRegistryProvider'
+  544:     );
+  545:   }
+  546: 
+  547:   return context;
+  548: }
+
+========================================
+FILE: src\smartcmms\modules\assets\domain\asset.types.ts
+SHA256: 8A71A6708AA7E0AB3450F0B31A7D68102F4F328A2FF9A6EF132A5C388CD5D0A6
+========================================
+    1: export type AssetLifecycleState =
+    2:   | 'in_stock'
+    3:   | 'installed'
+    4:   | 'in_service'
+    5:   | 'out_of_service'
+    6:   | 'retired'
+    7:   | 'disposed';
+    8: 
+    9: export type AssetCondition =
+   10:   | 'working'
+   11:   | 'degraded'
+   12:   | 'failed'
+   13:   | 'under_inspection'
+   14:   | 'unknown';
+   15: 
+   16: export type AssetCriticality =
+   17:   | 'low'
+   18:   | 'medium'
+   19:   | 'high'
+   20:   | 'critical';
+   21: 
+   22: export type MaintenanceStrategy =
+   23:   | 'corrective'
+   24:   | 'preventive'
+   25:   | 'predictive'
+   26:   | 'condition_based'
+   27:   | 'risk_based';
+   28: 
+   29: export interface AssetCategory {
+   30:   id: string;
+   31:   code: string;
+   32:   nameEn: string;
+   33:   nameAr: string;
+   34:   parentCategoryId?: string;
+   35: }
+   36: 
+   37: export interface AssetTypeDefinition {
+   38:   id: string;
+   39:   categoryId: string;
+   40:   code: string;
+   41:   nameEn: string;
+   42:   nameAr: string;
+   43:   specificationTemplateId?: string;
+   44: }
+   45: 
+   46: export type SpecificationValue =
+   47:   | string
+   48:   | number
+   49:   | boolean
+   50:   | null;
+   51: 
+   52: export type SpecificationDataType =
+   53:   | 'text'
+   54:   | 'number'
+   55:   | 'boolean'
+   56:   | 'date'
+   57:   | 'select';
+   58: 
+   59: export interface AssetSpecificationField {
+   60:   key: string;
+   61:   labelEn: string;
+   62:   labelAr: string;
+   63:   dataType: SpecificationDataType;
+   64:   unit?: string;
+   65:   required: boolean;
+   66:   options?: string[];
+   67: }
+   68: 
+   69: export interface AssetSpecificationTemplate {
+   70:   id: string;
+   71:   name: string;
+   72:   categoryId: string;
+   73:   fields: AssetSpecificationField[];
+   74: }
+   75: 
+   76: export interface AssetMaintenanceProfile {
+   77:   strategy: MaintenanceStrategy;
+   78:   criticality: AssetCriticality;
+   79:   condition: AssetCondition;
+   80:   lastInspectionAt?: string;
+   81:   nextInspectionAt?: string;
+   82:   maintenanceTeamId?: string;
+   83:   serviceProviderId?: string;
+   84:   serviceContractId?: string;
+   85: }
+   86: 
+   87: export interface AssetDocument {
+   88:   id: string;
+   89:   assetId: string;
+   90:   filename: string;
+   91:   documentType:
+   92:     | 'manual'
+   93:     | 'drawing'
+   94:     | 'certificate'
+   95:     | 'warranty'
+   96:     | 'photo'
+   97:     | 'other';
+   98:   reference: string;
+   99:   uploadedAt: string;
+  100: }
+  101: 
+  102: export interface AssetRelationship {
+  103:   id: string;
+  104:   sourceAssetId: string;
+  105:   targetAssetId: string;
+  106:   relationshipType:
+  107:     | 'parent_child'
+  108:     | 'connected_to'
+  109:     | 'depends_on'
+  110:     | 'replaces';
+  111: }
+  112: 
+  113: export interface AssetRecord {
+  114:   id: string;
+  115:   code: string;
+  116:   name: string;
+  117:   nameAr?: string;
+  118:   description?: string;
+  119: 
+  120:   categoryId: string;
+  121:   assetTypeId: string;
+  122: 
+  123:   manufacturer?: string;
+  124:   model?: string;
+  125:   serialNumber?: string;
+  126:   supplierId?: string;
+  127: 
+  128:   lifecycleState: AssetLifecycleState;
+  129:   maintenance: AssetMaintenanceProfile;
+  130: 
+  131:   facilityId: string;
+  132:   locationId: string;
+  133:   installationPosition?: string;
+  134: 
+  135:   parentAssetId?: string;
+  136: 
+  137:   acquisitionAt?: string;
+  138:   installedAt?: string;
+  139:   commissionedAt?: string;
+  140:   warrantyExpiresAt?: string;
+  141:   retiredAt?: string;
+  142: 
+  143:   specifications: Record<string, SpecificationValue>;
+  144: 
+  145:   createdAt: string;
+  146:   updatedAt: string;
+  147: }
+
+========================================
+FILE: src\smartcmms\modules\assets\domain\asset.registry.ts
+SHA256: 22FCA5062D1C1B65E74F5F28D7E6A90FD03BD510B1FB8630DD73FEEA80119E7B
+========================================
+    1: import type {
+    2:   AssetRecord,
+    3:   AssetCategory,
+    4:   AssetTypeDefinition,
+    5:   AssetSpecificationTemplate
+    6: } from './asset.types';
+    7: 
+    8: import type {
+    9:   FacilityRecord,
+   10:   LocationRecord
+   11: } from './location.types';
+   12: 
+   13: export interface AssetRegistrySnapshot {
+   14:   assets: AssetRecord[];
+   15:   categories: AssetCategory[];
+   16:   assetTypes: AssetTypeDefinition[];
+   17:   specificationTemplates: AssetSpecificationTemplate[];
+   18:   facilities: FacilityRecord[];
+   19:   locations: LocationRecord[];
+   20: }
+   21: 
+   22: export function findAssetById(
+   23:   snapshot: AssetRegistrySnapshot,
+   24:   assetId: string
+   25: ): AssetRecord | undefined {
+   26:   return snapshot.assets.find(
+   27:     (asset) => asset.id === assetId
+   28:   );
+   29: }
+   30: 
+   31: export function findAssetByCode(
+   32:   snapshot: AssetRegistrySnapshot,
+   33:   code: string
+   34: ): AssetRecord | undefined {
+   35:   return snapshot.assets.find(
+   36:     (asset) => asset.code.toLowerCase() === code.toLowerCase()
+   37:   );
+   38: }
+   39: 
+   40: export function findLocationById(
+   41:   snapshot: AssetRegistrySnapshot,
+   42:   locationId: string
+   43: ): LocationRecord | undefined {
+   44:   return snapshot.locations.find(
+   45:     (location) => location.id === locationId
+   46:   );
+   47: }
+   48: 
+   49: export function getAssetRegisteredLocation(
+   50:   snapshot: AssetRegistrySnapshot,
+   51:   assetId: string
+   52: ): LocationRecord | undefined {
+   53:   const asset = findAssetById(snapshot, assetId);
+   54: 
+   55:   if (!asset) {
+   56:     return undefined;
+   57:   }
+   58: 
+   59:   return findLocationById(
+   60:     snapshot,
+   61:     asset.locationId
+   62:   );
+   63: }
+   64: 
+   65: export function getAssetFacility(
+   66:   snapshot: AssetRegistrySnapshot,
+   67:   assetId: string
+   68: ): FacilityRecord | undefined {
+   69:   const asset = findAssetById(snapshot, assetId);
+   70: 
+   71:   if (!asset) {
+   72:     return undefined;
+   73:   }
+   74: 
+   75:   return snapshot.facilities.find(
+   76:     (facility) => facility.id === asset.facilityId
+   77:   );
+   78: }
+
+========================================
+FILE: src\smartcmms\modules\assets\domain\asset.validation.ts
+SHA256: C8BC6BA174F4EAE7874730309AB77CB537659E1940085E78A6A65398CD0650DA
+========================================
+    1: import type {
+    2:   AssetRecord,
+    3:   AssetSpecificationField,
+    4:   SpecificationValue
+    5: } from './asset.types';
+    6: import type { AssetRegistrySnapshot } from './asset.registry';
+    7: 
+    8: export type AssetValidationMode = 'create' | 'edit';
+    9: export type AssetValidationLanguage = 'en' | 'ar';
+   10: export type AssetValidationSeverity = 'error' | 'warning';
+   11: 
+   12: export interface AssetValidationIssue {
+   13:   field: string;
+   14:   code: string;
+   15:   severity: AssetValidationSeverity;
+   16:   message: string;
+   17: }
+   18: 
+   19: export interface AssetValidationResult {
+   20:   valid: boolean;
+   21:   errors: AssetValidationIssue[];
+   22:   warnings: AssetValidationIssue[];
+   23: }
+   24: 
+   25: export interface AssetValidationInput {
+   26:   asset: AssetRecord;
+   27:   snapshot: AssetRegistrySnapshot;
+   28:   mode: AssetValidationMode;
+   29:   language: AssetValidationLanguage;
+   30: }
+   31: 
+   32: const lifecycleStates = [
+   33:   'in_stock', 'installed', 'in_service',
+   34:   'out_of_service', 'retired', 'disposed'
+   35: ];
+   36: 
+   37: const conditions = [
+   38:   'working', 'degraded', 'failed',
+   39:   'under_inspection', 'unknown'
+   40: ];
+   41: 
+   42: const criticalities = [
+   43:   'low', 'medium', 'high', 'critical'
+   44: ];
+   45: 
+   46: const strategies = [
+   47:   'corrective', 'preventive', 'predictive',
+   48:   'condition_based', 'risk_based'
+   49: ];
+   50: 
+   51: function validDate(value: string): boolean {
+   52:   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+   53: 
+   54:   const timestamp = Date.parse(value);
+   55:   return Number.isFinite(timestamp) &&
+   56:     new Date(timestamp).toISOString().slice(0, 10) === value;
+   57: }
+   58: 
+   59: function validAssetDate(value: string): boolean {
+   60:   if (validDate(value)) return true;
+   61: 
+   62:   const match = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,3}))?(Z|[+-]\d{2}:\d{2})$/.exec(value);
+   63: 
+   64:   if (!match || !validDate(match[1])) return false;
+   65: 
+   66:   const hour = Number(match[2]);
+   67:   const minute = Number(match[3]);
+   68:   const second = Number(match[4]);
+   69: 
+   70:   if (hour > 23 || minute > 59 || second > 59) {
+   71:     return false;
+   72:   }
+   73: 
+   74:   if (match[6] !== 'Z') {
+   75:     const offsetHour = Number(match[6].slice(1, 3));
+   76:     const offsetMinute = Number(match[6].slice(4, 6));
+   77: 
+   78:     if (offsetHour > 23 || offsetMinute > 59) {
+   79:       return false;
+   80:     }
+   81:   }
+   82: 
+   83:   return Number.isFinite(Date.parse(value));
+   84: }
+   85: function missing(value: SpecificationValue | undefined): boolean {
+   86:   return value === undefined ||
+   87:     value === null ||
+   88:     (typeof value === 'string' && value.trim() === '');
+   89: }
+   90: 
+   91: function specificationValid(
+   92:   value: SpecificationValue | undefined,
+   93:   field: AssetSpecificationField
+   94: ): boolean {
+   95:   if (missing(value)) return !field.required;
+   96: 
+   97:   switch (field.dataType) {
+   98:     case 'number':
+   99:       return typeof value === 'number' && Number.isFinite(value);
+  100:     case 'boolean':
+  101:       return typeof value === 'boolean';
+  102:     case 'date':
+  103:       return typeof value === 'string' && validDate(value);
+  104:     case 'select':
+  105:       return typeof value === 'string' &&
+  106:         (field.options ?? []).includes(value);
+  107:     case 'text':
+  108:       return typeof value === 'string';
+  109:     default:
+  110:       return false;
+  111:   }
+  112: }
+  113: 
+  114: export function validateAssetDefinition({
+  115:   asset,
+  116:   snapshot,
+  117:   mode,
+  118:   language
+  119: }: AssetValidationInput): AssetValidationResult {
+  120:   const errors: AssetValidationIssue[] = [];
+  121:   const warnings: AssetValidationIssue[] = [];
+  122: 
+  123:   const add = (
+  124:     severity: AssetValidationSeverity,
+  125:     field: string,
+  126:     code: string,
+  127:     en: string,
+  128:     ar: string
+  129:   ) => {
+  130:     const issue: AssetValidationIssue = {
+  131:       severity,
+  132:       field,
+  133:       code,
+  134:       message: language === 'ar' ? ar : en
+  135:     };
+  136:     (severity === 'error' ? errors : warnings).push(issue);
+  137:   };
+  138: 
+  139:   const originalAsset = mode === 'edit'
+  140:     ? snapshot.assets.find(item => item.id === asset.id)
+  141:     : undefined;
+  142:   const code = asset.code.trim();
+  143:   const name = asset.name.trim();
+  144: 
+  145:   if (!code) {
+  146:     add('error', 'code', 'REQUIRED_CODE',
+  147:       'Asset code is required.', 'كود الأصل مطلوب');
+  148:   }
+  149: 
+  150:   if (!name) {
+  151:     add('error', 'name', 'REQUIRED_NAME',
+  152:       'Asset name is required.', 'اسم الأصل مطلوب');
+  153:   }
+  154: 
+  155:   if (mode === 'edit' &&
+  156:       !snapshot.assets.some(item => item.id === asset.id)) {
+  157:     add('error', 'id', 'UNKNOWN_ASSET',
+  158:       'Asset does not exist.', 'الأصل غير موجود');
+  159:   }
+  160: 
+  161:   if (mode === 'create' && asset.id &&
+  162:       snapshot.assets.some(item => item.id === asset.id)) {
+  163:     add('error', 'id', 'DUPLICATE_ID',
+  164:       'Asset identifier already exists.',
+  165:       'معرف الأصل موجود بالفعل');
+  166:   }
+  167: 
+  168:   if (code && snapshot.assets.some(item =>
+  169:     item.code.trim().toLowerCase() === code.toLowerCase() &&
+  170:     (mode === 'create' || item.id !== asset.id)
+  171:   )) {
+  172:     add('error', 'code', 'DUPLICATE_CODE',
+  173:       'Asset code already exists.', 'كود الأصل مستخدم بالفعل');
+  174:   }
+  175: 
+  176:   const facility = snapshot.facilities.find(
+  177:     item => item.id === asset.facilityId
+  178:   );
+  179:   const location = snapshot.locations.find(
+  180:     item => item.id === asset.locationId
+  181:   );
+  182: 
+  183:   if (!facility || !facility.active) {
+  184:     add('error', 'facilityId', 'INVALID_FACILITY',
+  185:       'Select an active registered facility.',
+  186:       'اختر منشأة مسجلة ونشطة');
+  187:   }
+  188: 
+  189:   if (!location || !location.active) {
+  190:     add('error', 'locationId', 'INVALID_LOCATION',
+  191:       'Select an active registered location.',
+  192:       'اختر موقعا مسجلا ونشطا');
+  193:   } else if (facility && location.facilityId !== facility.id) {
+  194:     add('error', 'locationId', 'FACILITY_LOCATION_MISMATCH',
+  195:       'Location does not belong to the selected facility.',
+  196:       'الموقع لا يتبع المنشأة المختارة');
+  197:   }
+  198: 
+  199:   const category = snapshot.categories.find(
+  200:     item => item.id === asset.categoryId
+  201:   );
+  202:   const assetType = snapshot.assetTypes.find(
+  203:     item => item.id === asset.assetTypeId
+  204:   );
+  205: 
+  206:   if (!category) {
+  207:     add(
+  208:       (mode === 'create' || originalAsset?.categoryId !== asset.categoryId)
+  209:         ? 'error' : 'warning',
+  210:       'categoryId', 'UNRESOLVED_CATEGORY',
+  211:       'Asset category is not registered.',
+  212:       'تصنيف الأصل غير مسجل'
+  213:     );
+  214:   }
+  215: 
+  216:   if (!assetType) {
+  217:     add(
+  218:       (mode === 'create' || originalAsset?.assetTypeId !== asset.assetTypeId)
+  219:         ? 'error' : 'warning',
+  220:       'assetTypeId', 'UNRESOLVED_TYPE',
+  221:       'Asset type is not registered.',
+  222:       'نوع الأصل غير مسجل'
+  223:     );
+  224:   }
+  225: 
+  226:   if (category && assetType &&
+  227:       assetType.categoryId !== category.id) {
+  228:     add('error', 'assetTypeId', 'CATEGORY_TYPE_MISMATCH',
+  229:       'Asset type does not belong to the selected category.',
+  230:       'نوع الأصل لا يتبع التصنيف المختار');
+  231:   }
+  232: 
+  233:   if (!lifecycleStates.includes(asset.lifecycleState)) {
+  234:     add('error', 'lifecycleState', 'INVALID_LIFECYCLE',
+  235:       'Invalid lifecycle state.', 'حالة دورة الحياة غير صالحة');
+  236:   }
+  237: 
+  238:   if (!conditions.includes(asset.maintenance.condition)) {
+  239:     add('error', 'maintenance.condition', 'INVALID_CONDITION',
+  240:       'Invalid asset condition.', 'الحالة الفنية غير صالحة');
+  241:   }
+  242: 
+  243:   if (!criticalities.includes(asset.maintenance.criticality)) {
+  244:     add('error', 'maintenance.criticality', 'INVALID_CRITICALITY',
+  245:       'Invalid criticality.', 'درجة الأهمية غير صالحة');
+  246:   }
+  247: 
+  248:   if (!strategies.includes(asset.maintenance.strategy)) {
+  249:     add('error', 'maintenance.strategy', 'INVALID_STRATEGY',
+  250:       'Invalid maintenance strategy.',
+  251:       'استراتيجية الصيانة غير صالحة');
+  252:   }
+  253: 
+  254:   const dates: Array<[string, string | undefined]> = [
+  255:     ['acquisitionAt', asset.acquisitionAt],
+  256:     ['installedAt', asset.installedAt],
+  257:     ['commissionedAt', asset.commissionedAt],
+  258:     ['warrantyExpiresAt', asset.warrantyExpiresAt],
+  259:     ['retiredAt', asset.retiredAt],
+  260:     ['maintenance.lastInspectionAt',
+  261:       asset.maintenance.lastInspectionAt],
+  262:     ['maintenance.nextInspectionAt',
+  263:       asset.maintenance.nextInspectionAt]
+  264:   ];
+  265: 
+  266:   for (const [field, value] of dates) {
+  267:     if (value && !validAssetDate(value)) {
+  268:       add('error', field, 'INVALID_DATE',
+  269:         'Invalid date.', 'تاريخ غير صالح');
+  270:     }
+  271:   }
+  272: 
+  273:   const chronological: Array<[string, string | undefined,
+  274:     string, string | undefined]> = [
+  275:     ['acquisitionAt', asset.acquisitionAt,
+  276:       'installedAt', asset.installedAt],
+  277:     ['installedAt', asset.installedAt,
+  278:       'commissionedAt', asset.commissionedAt],
+  279:     ['maintenance.lastInspectionAt',
+  280:       asset.maintenance.lastInspectionAt,
+  281:       'maintenance.nextInspectionAt',
+  282:       asset.maintenance.nextInspectionAt]
+  283:   ];
+  284: 
+  285:   for (const [firstKey, first, secondKey, second] of chronological) {
+  286:     if (first && second &&
+  287:         validAssetDate(first) &&
+  288:         validAssetDate(second) &&
+  289:         first.slice(0, 10) > second.slice(0, 10)) {
+  290:       add('error', secondKey, 'DATE_ORDER',
+  291:         `${secondKey} must not precede ${firstKey}.`,
+  292:         'ترتيب التواريخ غير صحيح');
+  293:     }
+  294:   }
+  295: 
+  296:   if (asset.parentAssetId) {
+  297:     if (asset.parentAssetId === asset.id && asset.id) {
+  298:       add('error', 'parentAssetId', 'SELF_PARENT',
+  299:         'An asset cannot be its own parent.',
+  300:         'لا يمكن أن يكون الأصل تابعا لنفسه');
+  301:     } else if (!snapshot.assets.some(
+  302:       item => item.id === asset.parentAssetId
+  303:     )) {
+  304:       add('error', 'parentAssetId', 'UNKNOWN_PARENT',
+  305:         'Parent asset does not exist.',
+  306:         'الأصل الرئيسي غير موجود');
+  307:     }
+  308:   }
+  309: 
+  310:   if (asset.parentAssetId && asset.parentAssetId !== asset.id) {
+  311:     const visited = new Set<string>();
+  312:     let currentId: string | undefined = asset.parentAssetId;
+  313:     let cycleDetected = false;
+  314: 
+  315:     while (currentId) {
+  316:       if (currentId === asset.id || visited.has(currentId)) {
+  317:         cycleDetected = true;
+  318:         break;
+  319:       }
+  320: 
+  321:       visited.add(currentId);
+  322: 
+  323:       const parent = snapshot.assets.find(
+  324:         item => item.id === currentId
+  325:       );
+  326: 
+  327:       currentId = parent?.parentAssetId;
+  328:     }
+  329: 
+  330:     if (cycleDetected) {
+  331:       add(
+  332:         'error',
+  333:         'parentAssetId',
+  334:         'PARENT_CYCLE',
+  335:         'Circular asset hierarchy is not permitted.',
+  336:         'لا يسمح بوجود علاقة دائرية بين الأصول'
+  337:       );
+  338:     }
+  339:   }
+  340:   const template = snapshot.specificationTemplates.find(
+  341:     item => item.id === assetType?.specificationTemplateId &&
+  342:       item.categoryId === asset.categoryId
+  343:   );
+  344: 
+  345:   if (assetType?.specificationTemplateId && !template) {
+  346:     add('warning', 'specifications', 'MISSING_TEMPLATE',
+  347:       'Assigned specification template is unavailable.',
+  348:       'قالب المواصفات المرتبط غير متاح');
+  349:   }
+  350: 
+  351:   if (template) {
+  352:     for (const field of template.fields) {
+  353:       if (!specificationValid(
+  354:         asset.specifications[field.key], field
+  355:       )) {
+  356:         add('error', `specifications.${field.key}`,
+  357:           'INVALID_SPECIFICATION',
+  358:           `Invalid or missing specification: ${field.labelEn}.`,
+  359:           `خاصية غير صالحة أو مفقودة: ${field.labelAr}`);
+  360:       }
+  361:     }
+  362:   }
+  363: 
+  364:   return {
+  365:     valid: errors.length === 0,
+  366:     errors,
+  367:     warnings
+  368:   };
+  369: }

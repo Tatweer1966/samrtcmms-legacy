@@ -1,0 +1,10 @@
+{
+  "sprint": "SCMMS-001-05E",
+  "files": [
+    {
+      "path": "src/content/own/HealthcareWorkspace/index.tsx",
+      "expected_sha256": "32f5e6ee934afd64349b85ec3fe44e5a781edd46b1cbaaaafaf83caef6828899",
+      "new_sha256": "b2115b78452d6e4f3263dbfba1fcb6bcd607b2331edae5f1b2e0f8a582349ea3"
+    }
+  ]
+}

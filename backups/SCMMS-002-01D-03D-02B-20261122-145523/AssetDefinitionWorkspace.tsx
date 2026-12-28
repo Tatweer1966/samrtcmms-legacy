@@ -1,0 +1,287 @@
+import React, { useState } from 'react';
+import {
+  Box, Button, Chip, Dialog, DialogActions,
+  DialogContent, DialogTitle, Divider, Paper,
+  Stack, Typography
+} from '@mui/material';
+import { useTranslation } from 'react-i18next';
+import { useAssetRegistry } from './domain/AssetRegistryProvider';
+import type { AssetRecord } from './domain/asset.types';
+
+type Section =
+  | 'general'
+  | 'technical'
+  | 'maintenance'
+  | 'location'
+  | 'lifecycle'
+  | 'documents'
+  | 'relationships';
+
+const sections: Section[] = [
+  'general',
+  'technical',
+  'maintenance',
+  'location',
+  'lifecycle',
+  'documents',
+  'relationships'
+];
+
+const labels = {
+  en: {
+    title: 'Full Asset Definition',
+    close: 'Close',
+    noAsset: 'Select an asset to view its definition.',
+    missing: 'Not recorded',
+    readOnly: 'Read-only preview - editing will be enabled in a later milestone',
+    general: 'General Data',
+    technical: 'Technical Specifications',
+    maintenance: 'Maintenance Data',
+    location: 'Physical Location',
+    lifecycle: 'Lifecycle & Warranty',
+    documents: 'Documents',
+    relationships: 'Relationships'
+  },
+  ar: {
+    title: 'التعريف الكامل للأصل',
+    close: 'إغلاق',
+    noAsset: 'اختر أصلاً لعرض بياناته.',
+    missing: 'غير مسجل',
+    readOnly: 'عرض فقط - سيتم تفعيل التعديل في مرحلة لاحقة',
+    general: 'البيانات العامة',
+    technical: 'المواصفات الفنية',
+    maintenance: 'بيانات الصيانة',
+    location: 'الموقع الفعلي',
+    lifecycle: 'دورة الحياة والضمان',
+    documents: 'المستندات',
+    relationships: 'العلاقات'
+  }
+};
+
+interface Props {
+  open: boolean;
+  assetId: string | null;
+  onClose: () => void;
+}
+
+export default function AssetDefinitionWorkspace({
+  open,
+  assetId,
+  onClose
+}: Props) {
+  const { i18n } = useTranslation();
+  const ar = i18n.language.toLowerCase().startsWith('ar');
+  const t = ar ? labels.ar : labels.en;
+  const { snapshot } = useAssetRegistry();
+  const [section, setSection] = useState<Section>('general');
+
+  const asset = snapshot.assets.find(
+    (item) => item.id === assetId
+  );
+
+  const location = asset
+    ? snapshot.locations.find(
+        (item) => item.id === asset.locationId
+      )
+    : undefined;
+
+  const facility = asset
+    ? snapshot.facilities.find(
+        (item) => item.id === asset.facilityId
+      )
+    : undefined;
+
+  const category = asset
+    ? snapshot.categories.find(
+        (item) => item.id === asset.categoryId
+      )
+    : undefined;
+
+  const assetType = asset
+    ? snapshot.assetTypes.find(
+        (item) => item.id === asset.assetTypeId
+      )
+    : undefined;
+
+  const display = (value: string | number | boolean | null | undefined) => {
+    if (value === undefined || value === null || value === '') {
+      return t.missing;
+    }
+    return String(value);
+  };
+
+  const field = (nameEn: string, nameAr: string, value?: string | number | boolean | null) => (
+    <Paper variant="outlined" sx={{ p: 1.5, minWidth: 0 }}>
+      <Typography variant="caption" color="text.secondary">
+        {ar ? nameAr : nameEn}
+      </Typography>
+      <Typography sx={{ mt: 0.5, overflowWrap: 'anywhere' }}>
+        {display(value)}
+      </Typography>
+    </Paper>
+  );
+
+  const fields = (items: React.ReactNode[]) => (
+    <Box
+      sx={{
+        display: 'grid',
+        gridTemplateColumns: {
+          xs: 'minmax(0, 1fr)',
+          md: 'repeat(2, minmax(0, 1fr))'
+        },
+        gap: 2
+      }}
+    >
+      {items.map((item, index) => (
+        <Box key={index} sx={{ minWidth: 0 }}>
+          {item}
+        </Box>
+      ))}
+    </Box>
+  );
+
+  const renderSection = (record: AssetRecord) => {
+    switch (section) {
+      case 'general':
+        return fields([
+          field('Asset Code', 'كود الأصل', record.code),
+          field('Asset Name', 'اسم الأصل', record.name),
+          field('Arabic Name', 'الاسم بالعربية', record.nameAr),
+          field('Description', 'الوصف', record.description),
+          field('Category', 'التصنيف',
+            category ? (ar ? category.nameAr : category.nameEn) : undefined),
+          field('Equipment Type', 'نوع المعدة',
+            assetType ? (ar ? assetType.nameAr : assetType.nameEn) : undefined),
+          field('Manufacturer', 'الشركة المصنعة', record.manufacturer),
+          field('Model', 'الموديل', record.model),
+          field('Serial Number', 'الرقم المسلسل', record.serialNumber),
+          field('Supplier Reference', 'مرجع المورد', record.supplierId)
+        ]);
+
+      case 'technical': {
+        const entries = Object.entries(record.specifications);
+        return entries.length
+          ? fields(entries.map(([key, value]) => field(key, key, value)))
+          : <Typography color="text.secondary">{t.missing}</Typography>;
+      }
+
+      case 'maintenance':
+        return fields([
+          field('Lifecycle State', 'حالة دورة الحياة', record.lifecycleState),
+          field('Condition', 'الحالة الفنية', record.maintenance.condition),
+          field('Criticality', 'درجة الأهمية', record.maintenance.criticality),
+          field('Maintenance Strategy', 'استراتيجية الصيانة',
+            record.maintenance.strategy),
+          field('Last Inspection', 'آخر فحص',
+            record.maintenance.lastInspectionAt),
+          field('Next Inspection', 'الفحص القادم',
+            record.maintenance.nextInspectionAt),
+          field('Maintenance Team', 'فريق الصيانة',
+            record.maintenance.maintenanceTeamId),
+          field('Service Contract', 'عقد الخدمة',
+            record.maintenance.serviceContractId)
+        ]);
+
+      case 'location':
+        return fields([
+          field('Facility', 'المنشأة', facility?.name),
+          field('Location', 'الموقع', location?.name),
+          field('Location Level', 'مستوى الموقع', location?.level),
+          field('Installation Position', 'موضع التركيب',
+            record.installationPosition),
+          field('Registered Location ID', 'معرف الموقع',
+            record.locationId)
+        ]);
+
+      case 'lifecycle':
+        return fields([
+          field('Acquisition Date', 'تاريخ الشراء', record.acquisitionAt),
+          field('Installation Date', 'تاريخ التركيب', record.installedAt),
+          field('Commissioning Date', 'تاريخ التشغيل', record.commissionedAt),
+          field('Warranty Expiry', 'انتهاء الضمان', record.warrantyExpiresAt),
+          field('Retirement Date', 'تاريخ الاستبعاد', record.retiredAt),
+          field('Created At', 'تاريخ التسجيل', record.createdAt),
+          field('Updated At', 'آخر تحديث', record.updatedAt)
+        ]);
+
+      case 'documents':
+        return (
+          <Typography color="text.secondary">
+            {ar
+              ? 'لم يتم ربط مستندات بهذا الأصل بعد.'
+              : 'No documents are linked to this asset yet.'}
+          </Typography>
+        );
+
+      case 'relationships':
+        return fields([
+          field('Parent Asset ID', 'الأصل الرئيسي', record.parentAssetId),
+          field('Asset ID', 'معرف الأصل', record.id)
+        ]);
+    }
+  };
+
+  return (
+    <Dialog
+      open={open}
+      onClose={onClose}
+      fullWidth
+      maxWidth="lg"
+      PaperProps={{
+        sx: { height: 'min(88vh, 850px)' }
+      }}
+    >
+      <DialogTitle dir={ar ? 'rtl' : 'ltr'}>
+        <Stack spacing={1}>
+          <Typography variant="h5" fontWeight={700}>
+            {t.title}
+          </Typography>
+          <Typography variant="body2" color="text.secondary">
+            {asset ? `${asset.code} - ${asset.name}` : t.noAsset}
+          </Typography>
+          <Chip
+            label={t.readOnly}
+            size="small"
+            variant="outlined"
+            sx={{ alignSelf: 'flex-start' }}
+          />
+        </Stack>
+      </DialogTitle>
+
+      <Divider />
+
+      <DialogContent dividers dir={ar ? 'rtl' : 'ltr'}>
+        <Stack spacing={2}>
+          <Box
+            sx={{
+              display: 'flex',
+              gap: 1,
+              flexWrap: 'wrap'
+            }}
+          >
+            {sections.map((item) => (
+              <Button
+                key={item}
+                size="small"
+                variant={section === item ? 'contained' : 'outlined'}
+                onClick={() => setSection(item)}
+              >
+                {t[item]}
+              </Button>
+            ))}
+          </Box>
+
+          <Divider />
+
+          {asset
+            ? renderSection(asset)
+            : <Typography>{t.noAsset}</Typography>}
+        </Stack>
+      </DialogContent>
+
+      <DialogActions dir={ar ? 'rtl' : 'ltr'}>
+        <Button onClick={onClose}>{t.close}</Button>
+      </DialogActions>
+    </Dialog>
+  );
+}

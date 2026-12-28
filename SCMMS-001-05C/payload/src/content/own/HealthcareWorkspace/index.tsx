@@ -1,0 +1,180 @@
+import { useMemo, useState } from 'react';
+import {
+  Alert, Box, Button, Card, CardContent, Chip, Container, Dialog, DialogActions,
+  DialogContent, DialogTitle, Grid, MenuItem, Stack, Tab, Tabs, TextField,
+  Typography
+} from '@mui/material';
+import { Link as RouterLink } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+
+type Domain = 'operations' | 'biomedical' | 'facilities' | 'resources' | 'analytics' | 'settings';
+type State = 'open' | 'in_progress' | 'complete';
+type RecordItem = { id: string; title: string; category: string; location: string; owner: string; priority: string; status: State; due: string; notes: string };
+const domains: Domain[] = ['operations', 'biomedical', 'facilities', 'resources', 'analytics', 'settings'];
+const strings = {
+  en: {
+    title: 'SmartCmms Healthcare', notice: 'Frontend workbench: entries are held in memory only. No server changes or persistent transactions are performed.',
+    operations: 'Maintenance Operations', biomedical: 'Biomedical Engineering', facilities: 'Facilities & Infrastructure', resources: 'Resources & Contracts', analytics: 'Analytics & Reports', settings: 'Settings & Configuration',
+    search: 'Search records', category: 'Category', status: 'Status', all: 'All', open: 'Open', in_progress: 'In progress', complete: 'Completed',
+    add: 'New record', edit: 'Edit', save: 'Save', cancel: 'Cancel', remove: 'Delete', titleField: 'Description / asset name',
+    location: 'Hospital / department / location', owner: 'Assigned team / supplier', priority: 'Priority', due: 'Due date', notes: 'Notes',
+    id: 'Reference', actions: 'Actions', empty: 'No records match your filters', total: 'Total records', outstanding: 'Outstanding', completed: 'Completed',
+    overdue: 'Overdue', compliance: 'Completion rate', export: 'Export CSV', shortcuts: 'Existing application workflows',
+    workorders: 'Work orders', assets: 'Assets', locations: 'Locations', requests: 'Service requests',
+    confirmDelete: 'Delete this in-memory record?', newRecord: 'Create record', editRecord: 'Edit record',
+    priorityHigh: 'High', priorityMedium: 'Medium', priorityLow: 'Low',
+    operationsHint: 'Corrective and preventive maintenance, inspections, scheduling and work requests',
+    biomedicalHint: 'Medical device registry, calibration, safety checks and lifecycle tracking',
+    facilitiesHint: 'HVAC, electrical, generators, medical gases, water and building systems',
+    resourcesHint: 'Parts, suppliers, purchase requests, warranties and service contracts',
+    analyticsHint: 'Operational summaries calculated from current in-memory records',
+    settingsHint: 'Departments, classifications, priorities and lookup records (frontend only)',
+    validation: 'Description and location are required',
+    stateNotice: 'Changes reset on page refresh. Use existing application screens for server-backed transactions.'
+  },
+  ar: {
+    title: 'سمارت لإدارة الصيانة الطبية والمرافق الصحية', notice: 'واجهة تشغيل أولية: البيانات محفوظة في ذاكرة الصفحة فقط، دون عمليات على الخادم أو حفظ دائم.',
+    operations: 'عمليات الصيانة', biomedical: 'الهندسة الطبية', facilities: 'المرافق والبنية التحتية', resources: 'الموارد والعقود', analytics: 'التحليلات والتقارير', settings: 'الإعدادات والتهيئة',
+    search: 'بحث في السجلات', category: 'التصنيف', status: 'الحالة', all: 'الكل', open: 'مفتوح', in_progress: 'قيد التنفيذ', complete: 'مكتمل',
+    add: 'سجل جديد', edit: 'تعديل', save: 'حفظ', cancel: 'إلغاء', remove: 'حذف', titleField: 'الوصف / اسم الأصل',
+    location: 'المستشفى / القسم / الموقع', owner: 'الفريق المسؤول / المورد', priority: 'الأولوية', due: 'تاريخ الاستحقاق', notes: 'ملاحظات',
+    id: 'المرجع', actions: 'إجراءات', empty: 'لا توجد سجلات مطابقة', total: 'إجمالي السجلات', outstanding: 'غير مكتمل', completed: 'مكتمل',
+    overdue: 'متأخر', compliance: 'نسبة الإنجاز', export: 'تصدير CSV', shortcuts: 'مسارات النظام الحالية',
+    workorders: 'أوامر العمل', assets: 'الأصول', locations: 'المواقع', requests: 'طلبات الخدمة',
+    confirmDelete: 'هل تريد حذف هذا السجل المؤقت؟', newRecord: 'إنشاء سجل', editRecord: 'تعديل سجل',
+    priorityHigh: 'عالية', priorityMedium: 'متوسطة', priorityLow: 'منخفضة',
+    operationsHint: 'الصيانة التصحيحية والوقائية والفحص والجدولة وطلبات العمل',
+    biomedicalHint: 'سجل الأجهزة الطبية والمعايرة وفحوص السلامة ودورة حياة الجهاز',
+    facilitiesHint: 'التكييف والكهرباء والمولدات والغازات الطبية والمياه وأنظمة المباني',
+    resourcesHint: 'قطع الغيار والموردون وطلبات الشراء والضمانات وعقود الخدمة',
+    analyticsHint: 'مؤشرات تشغيلية محسوبة من السجلات المؤقتة الحالية',
+    settingsHint: 'الأقسام والتصنيفات والأولويات وجداول التعريف (واجهة فقط)',
+    validation: 'الوصف والموقع مطلوبان',
+    stateNotice: 'تُفقد التغييرات عند تحديث الصفحة. استخدم شاشات النظام الحالية للمعاملات المرتبطة بالخادم.'
+  }
+};
+const seed: Record<Domain, RecordItem[]> = {
+  operations: [
+    { id: 'WO-001', title: 'Ventilator corrective maintenance', category: 'Corrective', location: 'ICU', owner: 'Biomedical team', priority: 'High', status: 'open', due: '2026-12-01', notes: 'Inspect alarm and airflow' },
+    { id: 'PM-002', title: 'Monthly infusion pump inspection', category: 'Preventive', location: 'Ward A', owner: 'Biomedical team', priority: 'Medium', status: 'in_progress', due: '2026-12-05', notes: '' }
+  ],
+  biomedical: [
+    { id: 'BIO-001', title: 'Patient monitor', category: 'Medical device', location: 'ICU', owner: 'Biomedical team', priority: 'High', status: 'open', due: '2026-12-10', notes: 'Calibration due' },
+    { id: 'BIO-002', title: 'Infusion pump', category: 'Calibration', location: 'Ward A', owner: 'Biomedical team', priority: 'Medium', status: 'complete', due: '2026-12-12', notes: '' }
+  ],
+  facilities: [
+    { id: 'FAC-001', title: 'Air handling unit', category: 'HVAC', location: 'Operating theatres', owner: 'Facilities team', priority: 'High', status: 'in_progress', due: '2026-12-02', notes: 'Filter inspection' },
+    { id: 'FAC-002', title: 'Emergency generator', category: 'Electrical', location: 'Utility building', owner: 'Facilities team', priority: 'High', status: 'open', due: '2026-12-03', notes: 'Load test' }
+  ],
+  resources: [
+    { id: 'RES-001', title: 'Ventilator filter stock', category: 'Spare parts', location: 'Central store', owner: 'Procurement', priority: 'Medium', status: 'open', due: '2026-12-08', notes: 'Reorder review' },
+    { id: 'CON-001', title: 'Imaging equipment service agreement', category: 'Contract', location: 'Radiology', owner: 'Contracts', priority: 'High', status: 'in_progress', due: '2026-12-15', notes: 'SLA review' }
+  ],
+  analytics: [], settings: [
+    { id: 'CFG-001', title: 'Critical care', category: 'Department', location: 'Hospital', owner: 'Administrator', priority: 'Medium', status: 'complete', due: '', notes: '' },
+    { id: 'CFG-002', title: 'Medical gases', category: 'Asset classification', location: 'Hospital', owner: 'Administrator', priority: 'Medium', status: 'complete', due: '', notes: '' }
+  ]
+};
+const blank = (): RecordItem => ({ id: '', title: '', category: '', location: '', owner: '', priority: 'Medium', status: 'open', due: '', notes: '' });
+const csvCell = (value: string) => '"' + value.replace(/"/g, '""') + '"';
+
+export default function HealthcareWorkspace() {
+  const { i18n } = useTranslation();
+  const language = i18n.language.toLowerCase().startsWith('ar') ? 'ar' : 'en';
+  const s = strings[language];
+  const [domain, setDomain] = useState<Domain>('operations');
+  const [records, setRecords] = useState<Record<Domain, RecordItem[]>>(seed);
+  const [query, setQuery] = useState('');
+  const [status, setStatus] = useState('all');
+  const [editor, setEditor] = useState<RecordItem | null>(null);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [error, setError] = useState(false);
+  const current = domain === 'analytics' ? domains.filter((d) => d !== 'analytics').reduce<RecordItem[]>((acc, d) => acc.concat(records[d]), []) : records[domain];
+  const filtered = useMemo(() => current.filter((item) =>
+    (status === 'all' || item.status === status) &&
+    [item.id, item.title, item.category, item.location, item.owner].join(' ').toLowerCase().includes(query.toLowerCase())
+  ), [current, query, status]);
+  const completed = current.filter((item) => item.status === 'complete').length;
+  const overdue = current.filter((item) => item.status !== 'complete' && item.due && item.due < new Date().toISOString().slice(0, 10)).length;
+  const save = () => {
+    if (!editor || !editor.title.trim() || !editor.location.trim()) { setError(true); return; }
+    const item = { ...editor, id: editingId || `${domain.toUpperCase().slice(0, 3)}-${Date.now()}` };
+    setRecords((previous) => ({ ...previous, [domain]: editingId ? previous[domain].map((row) => row.id === editingId ? item : row) : [...previous[domain], item] }));
+    setEditor(null); setEditingId(null); setError(false);
+  };
+  const exportCsv = () => {
+    const keys: (keyof RecordItem)[] = ['id', 'title', 'category', 'location', 'owner', 'priority', 'status', 'due', 'notes'];
+    const csv = [keys.join(','), ...filtered.map((item) => keys.map((key) => csvCell(item[key])).join(','))].join('\r\n');
+    const url = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' }));
+    const anchor = document.createElement('a'); anchor.href = url; anchor.download = `smartcmms-${domain}.csv`; anchor.click(); URL.revokeObjectURL(url);
+  };
+  const shortcuts = [
+    { name: s.workorders, path: '/app/work-orders' }, { name: s.assets, path: '/app/assets' },
+    { name: s.locations, path: '/app/locations' }, { name: s.requests, path: '/app/requests' }
+  ];
+  return (
+    <Container maxWidth="xl" sx={{ py: 3 }} dir={language === 'ar' ? 'rtl' : 'ltr'}>
+      <Stack spacing={2}>
+        <Typography variant="h3">{s.title}</Typography>
+        <Alert severity="info">{s.notice}</Alert>
+        <Card><Tabs value={domain} onChange={(_, value: Domain) => { setDomain(value); setQuery(''); setStatus('all'); }} variant="scrollable" scrollButtons="auto">
+          {domains.map((name) => <Tab key={name} value={name} label={s[name]} />)}
+        </Tabs></Card>
+        <Typography color="text.secondary">{s[(domain + 'Hint') as keyof typeof s]}</Typography>
+        <Grid container spacing={2}>
+          {[
+            { label: s.total, value: current.length },
+            { label: s.outstanding, value: current.length - completed },
+            { label: s.completed, value: completed },
+            { label: s.overdue, value: overdue },
+            { label: s.compliance, value: `${current.length ? Math.round(completed * 100 / current.length) : 0}%` }
+          ].map(({ label, value }) => <Grid item xs={6} md key={label}><Card><CardContent><Typography color="text.secondary">{label}</Typography><Typography variant="h4">{value}</Typography></CardContent></Card></Grid>)}
+        </Grid>
+        <Card><CardContent><Stack spacing={2}>
+          <Stack direction={{ xs: 'column', md: 'row' }} spacing={2}>
+            <TextField size="small" label={s.search} value={query} onChange={(event) => setQuery(event.target.value)} fullWidth />
+            <TextField size="small" select label={s.status} value={status} onChange={(event) => setStatus(event.target.value)} sx={{ minWidth: 170 }}>
+              <MenuItem value="all">{s.all}</MenuItem>{(['open', 'in_progress', 'complete'] as State[]).map((value) => <MenuItem value={value} key={value}>{s[value]}</MenuItem>)}
+            </TextField>
+            <Button variant="outlined" onClick={exportCsv}>{s.export}</Button>
+            {domain !== 'analytics' && <Button variant="contained" onClick={() => { setEditor(blank()); setEditingId(null); setError(false); }}>{s.add}</Button>}
+          </Stack>
+          <Box sx={{ overflowX: 'auto' }}>
+            <Box component="table" sx={{ width: '100%', borderCollapse: 'collapse', '& th, & td': { p: 1.5, borderBottom: '1px solid', borderColor: 'divider', textAlign: 'start' } }}>
+              <thead><tr><th>{s.id}</th><th>{s.titleField}</th><th>{s.category}</th><th>{s.location}</th><th>{s.owner}</th><th>{s.priority}</th><th>{s.status}</th><th>{s.due}</th><th>{s.actions}</th></tr></thead>
+              <tbody>{filtered.map((item) => <tr key={item.id}>
+                <td>{item.id}</td><td>{item.title}</td><td>{item.category}</td><td>{item.location}</td><td>{item.owner}</td><td>{item.priority}</td>
+                <td><Chip size="small" label={s[item.status]} color={item.status === 'complete' ? 'success' : item.status === 'in_progress' ? 'warning' : 'default'} /></td>
+                <td>{item.due}</td><td>{domain !== 'analytics' && <Stack direction="row" spacing={1}>
+                  <Button size="small" onClick={() => { setEditor({ ...item }); setEditingId(item.id); setError(false); }}>{s.edit}</Button>
+                  <Button size="small" color="error" onClick={() => { if (window.confirm(s.confirmDelete)) setRecords((previous) => ({ ...previous, [domain]: previous[domain].filter((row) => row.id !== item.id) })); }}>{s.remove}</Button>
+                </Stack>}</td>
+              </tr>)}</tbody>
+            </Box>
+            {filtered.length === 0 && <Typography sx={{ p: 2 }}>{s.empty}</Typography>}
+          </Box>
+        </Stack></CardContent></Card>
+        <Alert severity="warning">{s.stateNotice}</Alert>
+        <Typography variant="h6">{s.shortcuts}</Typography>
+        <Stack direction="row" flexWrap="wrap" gap={1}>{shortcuts.map(({ name, path }) => <Button key={path} variant="outlined" component={RouterLink} to={path}>{name}</Button>)}</Stack>
+      </Stack>
+      <Dialog open={editor !== null} onClose={() => setEditor(null)} maxWidth="sm" fullWidth>
+        <DialogTitle>{editingId ? s.editRecord : s.newRecord}</DialogTitle>
+        {editor && <DialogContent><Stack spacing={2} sx={{ mt: 1 }}>
+          {error && <Alert severity="error">{s.validation}</Alert>}
+          {([
+            ['title', s.titleField], ['category', s.category], ['location', s.location], ['owner', s.owner], ['notes', s.notes]
+          ] as [keyof RecordItem, string][]).map(([key, label]) => <TextField key={key} label={label} fullWidth value={editor[key]} onChange={(event) => setEditor({ ...editor, [key]: event.target.value })} />)}
+          <TextField select label={s.priority} value={editor.priority} onChange={(event) => setEditor({ ...editor, priority: event.target.value })}>
+            {['High', 'Medium', 'Low'].map((value) => <MenuItem value={value} key={value}>{value === 'High' ? s.priorityHigh : value === 'Medium' ? s.priorityMedium : s.priorityLow}</MenuItem>)}
+          </TextField>
+          <TextField select label={s.status} value={editor.status} onChange={(event) => setEditor({ ...editor, status: event.target.value as State })}>
+            {(['open', 'in_progress', 'complete'] as State[]).map((value) => <MenuItem value={value} key={value}>{s[value]}</MenuItem>)}
+          </TextField>
+          <TextField label={s.due} type="date" InputLabelProps={{ shrink: true }} value={editor.due} onChange={(event) => setEditor({ ...editor, due: event.target.value })} />
+        </Stack></DialogContent>}
+        <DialogActions><Button onClick={() => setEditor(null)}>{s.cancel}</Button><Button variant="contained" onClick={save}>{s.save}</Button></DialogActions>
+      </Dialog>
+    </Container>
+  );
+}

@@ -1,0 +1,3411 @@
+[
+    {
+        "path":  "frontend\\.eslintrc.json",
+        "extension":  ".json",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "81D447C093190DE86A496E6CD6FDD565B8E4CC02DE1E2DD06C98654EC1DA2462"
+    },
+    {
+        "path":  "frontend\\CHANGELOG.md",
+        "extension":  ".md",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "50F68B67C7BBDDF3C5E9F7B6720E2B39A9CCC0DC7B9BBE2BE361DE5A06E67B38"
+    },
+    {
+        "path":  "frontend\\commitlint.config.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "467BB40C5C762F415407492FDD1B95A067FB9F22A87AA930A5BC88DB7C863A3F"
+    },
+    {
+        "path":  "frontend\\config-overrides.js",
+        "extension":  ".js",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "BF3FF8F61501D14809727355CA92BFF234D5CBFCB3943A40DF2E91A5861858E0"
+    },
+    {
+        "path":  "frontend\\CONTRIBUTING.md",
+        "extension":  ".md",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "DB519245ED2BF009303F8ED25F4CA59730C49CE75F939E3EA18F270F2808BD12"
+    },
+    {
+        "path":  "frontend\\index-now.js",
+        "extension":  ".js",
+        "legacyBranding":  true,
+        "nonAscii":  false,
+        "sourceHash":  "94604DFDB42A308EDD3B526AF4D93D030CEAB2104F5628321CDC13FBC09362F6"
+    },
+    {
+        "path":  "frontend\\package-lock.json",
+        "extension":  ".json",
+        "legacyBranding":  true,
+        "nonAscii":  false,
+        "sourceHash":  "9BB2721D4497D6A2B435FEBAFC4354B1B957FC0A9290DAABA4B4466D1D9A883B"
+    },
+    {
+        "path":  "frontend\\package.json",
+        "extension":  ".json",
+        "legacyBranding":  true,
+        "nonAscii":  false,
+        "sourceHash":  "7D6B6F6DE9484A635DA0D6C5282968F6A3F05F7A27B7DF7EE2A01AA67BD5F010"
+    },
+    {
+        "path":  "frontend\\README.md",
+        "extension":  ".md",
+        "legacyBranding":  true,
+        "nonAscii":  false,
+        "sourceHash":  "0E039A4D37752B41532206F8FC197DE6A6F84E0F745D406493D775B7D3BCEDEB"
+    },
+    {
+        "path":  "frontend\\sitemap-builder.js",
+        "extension":  ".js",
+        "legacyBranding":  true,
+        "nonAscii":  false,
+        "sourceHash":  "F6750FB154DC7E72230555FD0BEBDB2C6C1A83A00FB90252B5F7B3301FBF75E2"
+    },
+    {
+        "path":  "frontend\\tsconfig.json",
+        "extension":  ".json",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "82E52C4CBFF5AB4FD2DE174339A331B30400834957B5195E3C7C8790350E900E"
+    },
+    {
+        "path":  "frontend\\.vscode\\launch.json",
+        "extension":  ".json",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "F9517252E55BB5C6281BF1C68CB7C51E6E075AC7DC18959F36D53C5633AA54F0"
+    },
+    {
+        "path":  "frontend\\public\\index.html",
+        "extension":  ".html",
+        "legacyBranding":  true,
+        "nonAscii":  false,
+        "sourceHash":  "557458AB2EDE4DE35C70AE515F09098C267BD19F4DF40E4AB861C0C191170CDE"
+    },
+    {
+        "path":  "frontend\\public\\manifest.json",
+        "extension":  ".json",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "AFDBAB94C2134715930F34243053B30A2AC840446395B260C83885FC1700EDC1"
+    },
+    {
+        "path":  "frontend\\public\\.well-known\\assetlinks.json",
+        "extension":  ".json",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "CBEFE3F69479D6710E1BFE91A9EEBFBDA075DCAA59F3322F8E1E02F5A851B500"
+    },
+    {
+        "path":  "frontend\\src\\App.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "7FCA416AD16352AD4FF87DE81906488026FDFA8D4668E22D6FD9F4550816E343"
+    },
+    {
+        "path":  "frontend\\src\\config.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "BF028098A08ABACAAE6CB34737CDA278709A8A27A4EB2F301D94CB79840969A1"
+    },
+    {
+        "path":  "frontend\\src\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "D2CDA89CA0563591B2FDB5E397E14E3A794E5E05D59A756345D6C2A8FCC11725"
+    },
+    {
+        "path":  "frontend\\src\\react-app-env.d.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "BA027B6F18800B0303AA700E73D8CBFFEEFD5DF864DF6BE460F5BAD437FDC61C"
+    },
+    {
+        "path":  "frontend\\src\\reportWebVitals.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "4ED966D86647ACB835A3B279422AE0DC9FE7A01BC41DCA20CF22C2253E3BB862"
+    },
+    {
+        "path":  "frontend\\src\\serviceWorker.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "12E8C504D7618F50743869E74F72116B79AD2E1EFEE6898E8E9408991CBDE48B"
+    },
+    {
+        "path":  "frontend\\src\\components\\CompanyLogos.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "7ADF8E2D2D81EF5E421A68A859E1B9F87F2ED78A1315B6F034BB11F60F741B48"
+    },
+    {
+        "path":  "frontend\\src\\components\\AppInit\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  true,
+        "nonAscii":  false,
+        "sourceHash":  "70D8C30954F9E44CEE957694E7F7BAEE4A144839F919381CA2D6A3C35D00DF25"
+    },
+    {
+        "path":  "frontend\\src\\components\\Authenticated\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "006B767E810DCD66B220B006FE2A6DDE7F37F7AB7BAF17BD929C71A13B723900"
+    },
+    {
+        "path":  "frontend\\src\\components\\Faq\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "1572EEBB5836158F7DA753B8BAC4AB952710A4FC9A053835DCA9047568F420BB"
+    },
+    {
+        "path":  "frontend\\src\\components\\Gauge\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "D1584A40BC90F7D80245CA87BC39DBA5AF59524960C9EF970D2136A8DDB83A0A"
+    },
+    {
+        "path":  "frontend\\src\\components\\Guest\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "B4E38A988F276AEF33A53410A40EEFAA7E455C130CFB47185440F139B3863791"
+    },
+    {
+        "path":  "frontend\\src\\components\\Label\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "31376F5B3ABB2C3E24854BA5BD20BA377A74606FDC35489D8C1F7C7DD7C79381"
+    },
+    {
+        "path":  "frontend\\src\\components\\LanguageSwitcher\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  true,
+        "sourceHash":  "90EEA2BE7293C4D5F00B45DC4900CC2A5E89209BF0C02B8DD4E8A86DD1E7D9EF"
+    },
+    {
+        "path":  "frontend\\src\\components\\Logo\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "FE0D2023A964B7B88BD6ED0986C762B88508476A07DBEAB4C051BB5BD8790390"
+    },
+    {
+        "path":  "frontend\\src\\components\\LogoSign\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "38D1DCB519492E78ED2439B345800CD57B03A353582F52677C4DD3490D5EB6D4"
+    },
+    {
+        "path":  "frontend\\src\\components\\MobileAppDownloadDialog\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  true,
+        "nonAscii":  false,
+        "sourceHash":  "F7C3761B1288A92366EA2F2CC0971A1BDAE0DB18C5A9F81BCCB970BCCE2729A5"
+    },
+    {
+        "path":  "frontend\\src\\components\\PageHeaderDocs\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "3A863B4C429A532C76B26BC6F2F6111D869BA9F261494A3221EB912E5ED03D81"
+    },
+    {
+        "path":  "frontend\\src\\components\\PageTitleWrapper\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "27608E948B68C928691A8A0D10E85EE9A44C152B2EEC621E08F3F24E340005EB"
+    },
+    {
+        "path":  "frontend\\src\\components\\Scrollbar\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "57D1B86A85C2D2B2C3D69A74DE46B31039B22C5A26D3F34714621E410CC567AC"
+    },
+    {
+        "path":  "frontend\\src\\components\\SuspenseLoader\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "F0A5E808814D0D446FB09B7B09CE23948039AB8BE992F3690EB5040872D06A3D"
+    },
+    {
+        "path":  "frontend\\src\\components\\Text\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "5EB785B989E0B350ECD948E6626B3E29E49814705E62C4A8FB4CC25C88BCB13B"
+    },
+    {
+        "path":  "frontend\\src\\components\\ThemeSettings\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "56F6DFE1956023BFBE24EFBC7B24BC5658E81B4D2E4722C3B63398CBD454015A"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\type.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "22E95BCA2ED295C529631532321D173C51E5FBF4971DC6C051F80ACF82C65656"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\AnalyticsCard.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "99E777BC364C187D3FB5A9B6E19D5E6AD925190876147F371C969BDF2E25E983"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\AnalyticsLayout.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "F83D8D42BF5E8EF7D66BE506C84DA2D4CDE37D0EE7F72AAF0EA9E77241B44B70"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\CustomDateRangePicker.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "8F2488C18A064E9D22BA23CDD3E06F653BE815E4909D0C9D64617FD204C227CC"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\Loading.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "D8B66FAD67E47C05265D138B7720A289E9FA09946D44088AB79510613A9919EB"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\Asset\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "15D367A30539A17FE71DB0EAE9CBF0721A7CD5C6C11960C6A6930FE02FE51BEB"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\Asset\\WOModal.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "C8FE5BDC1B9790E913C14658DA9E1986D7E892F8ABEE338E629111B5F704A96D"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\Asset\\Cost\\DowntimesAndCosts.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "B459DA1B1C188CCF71555D344B7BACC0028F9822D58558C11B567DB5FF55CA3C"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\Asset\\Cost\\DowntimesByDate.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "A1FC7FDBC3A702E2B6E33496EAF7EBBFC4513F0985F82DC59EF94E3C9B1182BB"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\Asset\\Cost\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "DD79F9C0D7752C217D71FEB976E807FC207A1E89E790B6C9C7815752213FBE19"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\Asset\\Cost\\Overview.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "510A6C28DE0CFE10ABA3CDA7469566261AB3ECD9D24AD3BA99AA107DB0623101"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\Asset\\Reliability\\DowntimesByAsset.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "74430431C6940D787774F1AFBB221D34FF0E3F2E44441D276C30472FAB16930C"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\Asset\\Reliability\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "E8D13FDD46389452DF63E68E01E771BC93EE3A18CF4B9FB5CA1809AF82F0C389"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\Asset\\Reliability\\MeantimesTrends.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "4F678BED4C56BB86771822B990F677C8125EFF7632BC0012C464077BDCB5DF11"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\Asset\\Reliability\\MTBFByAsset.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "2D34B23E13305088350EC361CC8B95A620783A1469CA170B89ECC49C4D9B8E26"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\Asset\\Reliability\\Overview.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "0EC0B6DA011A86178902FB9B590130E04001BE8B120A4E4F38477123D010F145"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\Asset\\Reliability\\RepairTimeByAsset.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "6682F802869D031A7CA894AA6982B24856C488B8F372B1351A7FCFA75CFE9A79"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\Asset\\UsefulLife\\IncompleteByAsset.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "97E160D4A52D3E9B93987DCD9DF23E01D76ABD51F35B560B6946F9FA117F73E1"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\Asset\\UsefulLife\\IncompleteByUser.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "DA7368A969B361537ED3877050323BAB22096E2F8C1B495D46AE34F06059DEA9"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\Asset\\UsefulLife\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "AA96E4034C482AFCFC5F5B448DC14943101218B51E9BDEAA67BB9051A5667410"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\Asset\\UsefulLife\\Overview.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "44B90DD6273AC5BC0EA2472A0B90717ABBFF9568C804B264A1E7785FEF7682EC"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\Part\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "2BA319AD3742E946D29B390EFAE3A5C89F8F386A445C1B70D3145DDD7D8E019A"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\Part\\WOModal.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "A7F934CDAC19A5F3E4F4C3D66871360051589D0160D822463EA0E9A0122AE92C"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\Part\\Consumption\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "DD0D13884141F3500309F8E78DB217910ECF9BC3669B729B41126A73B622BAD9"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\Part\\Consumption\\Overview.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "57C945B4A95CD69BF450C6716E6C126B249378408E6BFC8E3C29C1A351377EE1"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\Part\\Consumption\\PartConsumptionByCategory.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "9465C80EE3AE6E7C41C95B154DFE7743B8C3372348AF3BE2E7C4E35B51C8E74D"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\Part\\Consumption\\PartConsumptionByWOCategory.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "BB20990D268D9D5FC36BBA0477163EBBDE1F133268A4065F485FEBA56A022DE7"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\Part\\Consumption\\PartConsumptionsByAsset.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "26A33B978BB053F896FAB55E562AFAE9DC9D5AB707C03D35B40E58DBEEE473BA"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\Part\\Consumption\\PartConsumptionsByDate.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "581C00FD79FCB04C45055ABE3418D2DC825DF0CBDA48556F2D0904CF1984BE0D"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\Part\\Consumption\\PartConsumptionsPareto.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "24FCCAF451F1AD4F78E97A818B409D248FAC2BF84B74AD0FA767DC9B579EB5E1"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\Request\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "322EEBBF3CF22B055C457B750AFD518D9F6676CFC0EC4D62ED15BA28728454E7"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\Request\\WOModal.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "B70D19C79DF4A5F8287B5D2C3C60AADCF5C8A98602D2589E5EAB638AD845A024"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\Request\\Analysis\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "E60C627EC196CABCAFBE835212CFF03A36FD6AB21222210C2759AEC989580F94"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\Request\\Analysis\\Overview.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "B4A867D1F736F205126BDEF82B645F5B34C05912236D0E5A78A03EBA30F61171"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\Request\\Analysis\\RequestsByCategory.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "F3BDC40A74207DF9428BEB370690C5B068F1BF6788C709190A4AA98FBE5DA2E3"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\Request\\Analysis\\RequestsByDate.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "6CFC1C8820C1398DBA0D8135ACAB093900EDC3E83648AD485F525AE43BFDF0CD"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\Request\\Analysis\\RequestsResolution.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "3A640D7474FFB99EFF855CC0171F87C5B837E9FDB66C9EEAD72112B66A398897"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\Request\\Analysis\\RequestStatsByPriority.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "E803988B1BCF2ADEEDC503BF8B06158822A7D10AEB196D8E1BEBA48E143BC568"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\WorkOrder\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "D8A1024B845831FC6EACFB8E81994896026053BD6F4C6D14F1BBDE48BF29B94F"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\WorkOrder\\WOModal.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "732558BB0C5318115A62969E676F086962CC5C69D01AD129CEA9027829BE06FD"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\WorkOrder\\Aging\\IncompleteByAsset.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "97E160D4A52D3E9B93987DCD9DF23E01D76ABD51F35B560B6946F9FA117F73E1"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\WorkOrder\\Aging\\IncompleteByUser.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "DA7368A969B361537ED3877050323BAB22096E2F8C1B495D46AE34F06059DEA9"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\WorkOrder\\Aging\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "AA96E4034C482AFCFC5F5B448DC14943101218B51E9BDEAA67BB9051A5667410"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\WorkOrder\\Aging\\Overview.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "44B90DD6273AC5BC0EA2472A0B90717ABBFF9568C804B264A1E7785FEF7682EC"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\WorkOrder\\Analysis\\Costs.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "C0F3B7C15394AA7BAD2FA741AE71D6B55A5336553F4BE19BEBDB504F1405FF79"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\WorkOrder\\Analysis\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "53F7F96469658C6FB8B371F88A4271383168CA93725369EDFA6810B398392254"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\WorkOrder\\Analysis\\Overview.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "8F4978E869D9D2AAE3DBD6C9BAA449DB4A9FC4D91142647FED88C74AA6244C19"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\WorkOrder\\Analysis\\TimeByWeek.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "A87ECD3B7ECBA6DB152EBF4239D682EBCFED193CD282AB2ABE7A8B636F81286F"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\WorkOrder\\Analysis\\WOByCategory.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "53EFE43CDA45A1CAF1B1D3878F003CC2D57B7ECF19262D879AE68D821B4145CE"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\WorkOrder\\Analysis\\WOByCompletedBy.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "FF0A684CD4CD501804E8CE9EA49A0DB2CDE389C293E3A8B16C0A10C97D60F9E8"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\WorkOrder\\Analysis\\WOByPrimaryUser.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "B155E8752B2E2012B67DF7D8EF4A1B246762C5CF828574A0A47F1637609A10D8"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\WorkOrder\\Analysis\\WOByPriority.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "7DC49E8FCA48DCE0406247AD078EB2B5DF88E6AC8CB61D5356B5FE3B78D55CB7"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\WorkOrder\\Analysis\\WOByWeek.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "93D62AE8584FE4B6DBDFF08CE94B3A3AAE9F21F5180B5304B01C01E24EBCE6F8"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\WorkOrder\\Status\\HoursWorked.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "44ED727B6761F3394D047C3431B05A8101FE0A44280DFB4A096264420AA1D042"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\WorkOrder\\Status\\IncompleteWO.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "3EACAF01FDA0955B8587EDB9EA776A064E6A1C21F0A2293A914C571D4C8FB662"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\WorkOrder\\Status\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "FE1BBADB0818D68CC60D1B285ED6D958F8D0777D30AB703B7623BB0D8F16C0DA"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\WorkOrder\\Status\\Overview.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "B7DA90EE141FEBD22599E83D9ED9004741F87288501D751395B870FE3F3675CB"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\WorkOrder\\Status\\StatusByDate.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "01088030D5A27049A28AB241779844A643714F00DCEE0EF7CD5A3C5C73AEDFB3"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\WorkOrder\\Status\\WOStatusPie.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "EA1D47604FA1C0E2389797037900DD617FEC5D91AEC282D9027F26DC62287983"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\WorkOrder\\TimeAndCost\\CompleteCostsByDate.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "4F3491422E75CA221D93890EF72B3BB1944E37B2699AD7621DCDD0AB512410CD"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\WorkOrder\\TimeAndCost\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "7480F68CA553AEF1EB8E632A7C01CB751E5D440CAD272BA0CE5064EFAFF58139"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\WorkOrder\\TimeAndCost\\Overview.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "2C49BB4C5F41970166BFE69F00E6ADC37D8D5F4EF3E18AB9A6434342B8453B3F"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Analytics\\WorkOrder\\TimeAndCost\\TimeCostByAsset.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "A952EB325DC79D87FC1F59D15FF0568CF22FF30AE52A1FE701636A8B121408E8"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Assets\\Filters.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "D03E349C733494C9B52C70C4916F5C579CAC240E72CEC29C29CC50F6D854208C"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Assets\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "B7F777AC1D2582DB8309C3E6CA59A7352594E9F3AB9F7942E609BEDD5212A873"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Assets\\components\\AssetStatusSelect.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "7852BC1A88A53959BF11A5EA507C4564E80FA4E19159B19EAC6FC6F8341EC63C"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Assets\\components\\AssetStatusTag.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "2F549C2067F395FE72B178BDAEC3162A863C3DCF6004F34338FB90B59E549916"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Assets\\Show\\AssetAnalytics.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "E3A15BE2726E1D5BD65FBB22EE05BC0302FFFA537D6C573897F4D8B85193066E"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Assets\\Show\\AssetDetails.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "A5EF3371D2E3076696A8B2D1EC9F303212496684C2705E78343225CB38270E7F"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Assets\\Show\\AssetDowntimes.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "AE2EDAA2453FD1996BB6A67C41CDA63EF376E5626B3B61203EBA985C1D4CD7A5"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Assets\\Show\\AssetFiles.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "70E50AAAF8046E7AD42E0AE16872F1E10F8BD88B45435B0C75BB3C22BD6D2C25"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Assets\\Show\\AssetMeters.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "CA2BCD8A0D528C0346FC31EA2FE1C8E63FD1F1B15AD8AB97A68FE1EBD1C405AE"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Assets\\Show\\AssetParts.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "F48A2F3DEFF542F0625308AA8AB62044C10372B7420461C6DAF610D379FE6F7E"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Assets\\Show\\AssetWorkOrders.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "D2EDBAA2105259287E834391ED29630A886F3210052881FA0F3D214B458E268C"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Assets\\Show\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "84AD7D30A91D1F950CB506FDB8C53FDC8238F0EA1D872B690C8BE43AA321A381"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Categories\\CategoriesLayout.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "2471EA7654815930062DE487BC89FF66DC6A70F066A74D87A50769CE5F1035E8"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Categories\\Asset\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "08F165FABF90D48AADB2F85C21E0DD797261710646A155B4FBC9F0DBAEC01943"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Categories\\Cost\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "554F6B2AE7678EF6EBE64B54F4826A35DE0374FB59C0C57B5AB2EF7671718C9F"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Categories\\Meter\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "E008FD5671726306596E6C9F23C791C94248E8DF4761E2DFA5788212565D57D6"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Categories\\Part\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "B7E11AEF363ED1BB297E52ACAB2843783FAE8F365501B0418E88F16AD650C1A4"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Categories\\PurchaseOrder\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "456659D38089BBDD91BF21E7F7FCFD6D80EEE079DD6DC812F49A8344F1518DF5"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Categories\\Timer\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "D1DA2447542E4E276E9909DF490D9D1DD92FC10D668971C35E256D165FD4AE69"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Categories\\WorkOrder\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "476775807441FFB246CA64861743E8EAD06500F1C3BC4681204B85E6E0CA2128"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\CompanyProfile\\CompanyCover.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "23862A34BC461531976EB505C0B111068B3E357F5600EBF530AC384C961C7DE3"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\CompanyProfile\\CompanyDetails.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "45BB086E9D67A723D28FCF9CFDEE6F9685C0ECAAA689C8DC3EF1660D95E29CD0"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\CompanyProfile\\CompanyPlan.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "E37C30B9EA5FEBF3E8A77EB0582AB5FDC42D71DCC62C6E3D633643AD747EF7AF"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\CompanyProfile\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "13B56E8DC568E92577A5B0CEA2D8617733E6DF966DEA96C419A2177DEBFD3389"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\AudioPlayer.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "CE68ED54C31566456738344634381B09E0F73201DE29FE1BE5419AEFB08BA894"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\BasicField.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "12F6FCD6E8FD7F697ACEF95A9CB4A35D2A02106B16E9727F63416860152CF606"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\ConfirmDialog.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "917DFCC6931CA5C57B3F45C9F912F33E65E849A7ABB4AB1A7C6D1DD7C03E0A36"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\CustomDialog.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "316B9291577CF718C7D7168E0784D4A7FE339559941F6B166D7CC5917785570D"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\FeatureErrorMessage.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "72DD9598D6E924A165265E35199D185CABCD0E12BD1C78E4CA7868EB3E00F896"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\FilesList.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "6AA906C0A6EA2C92B90D8833777B0795ED076D5FE325F3AB92B6AA339945A74C"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\MultipleTabsLayout.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "467607E738E1B54276A9FD8FC2BA08ED0EBDBD5D4026723A4D5526FA7384F5DD"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\NoRowsMessage.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "888AB24452ADB5C21FDE8B3843F4DCFC2656B55DE905335B94EF41F45FEFCFAE"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\NoRowsMessageWrapper.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "7D2D21DD991B913BC2DAA6077EB1C6CAA97CB65315A90A7AF70C29F1DF125306"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\PartQuantitiesList.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "6BA43C3B06ADACE87D06EFE87DC1623F98C2856044360284BBA198221FBC655C"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\PermissionErrorMessage.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "0B60293512578755C37765AEA80B3A0024B67DDE515FE73E3FA5EF5C4C24213F"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\PriorityWrapper.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "E859E7F1FE782FAD993E82D109F822309502406D0BD29F44FBF96513BBB5A1C4"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\SearchInput.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "EBB303AB6F8E2912E13A510DB7E0A97B31928469A38F6D473B1B58192DF7D6D4"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\SplitButton.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "6424141AFFFBD9A0ECA4E87EADDCEF99124738AEA42B9BC52293FE23F9EBE4EC"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\TableCustomized.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "6E375D03B24B129816BF372953B76481492F3BDD1B3D07845CF1109DDCD994DC"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\TablePagination.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "ECAA938E0023712818AEBB0A4154D5591E485550313AB9220D79A760674FAFF5"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\UserAvatars.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "D090736727FC0DFEA4ABEE302C5E0F89B6ADD6D2C631D6A63BE8C8B88F5EC4BC"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\CustomDatagrid\\GridLocaleText.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  true,
+        "sourceHash":  "52A8D065127CE404C14F177978CAF41554F6AE2618692E10F3CDFC23D496022C"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\CustomDatagrid\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "C70ADA3FDB7A2B5D20237231F66470B386CE498D0C38BDBB178E75F73D618260"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\CustomDatagrid2\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  true,
+        "sourceHash":  "E76B813C79F73EDB7851C4663A954E7D2F496BA83B66CD4734F8C20B25459DDE"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\CustomFields\\CustomFieldsManager.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "253884F31B7D6FCC9388B4693EDB81EEF99B2CFCE6328B0BEB0F366BCB9369CC"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\FileUpload\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "EEF5E74C220EBD359D0B1D8204F5EFD482979A5A0592EC6A85AD386E90031FD8"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\form\\CheckBoxForm.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "36C116784506802D566A6E1AC2B30948899BECDB69E5C581A56CBE4EAA153C37"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\form\\CustomSelect2.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "BE36BD15BDA6D589A96F96560378D52CA12E18D8C8ABCF3814E8A782594E8CAF"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\form\\CustomSwitch.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "B13222F13AF9E81F09372523A5D0C323F8775872CC27602825841D9EE8654D07"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\form\\DateRangePicker.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "42069DB64E5D3DDD72C945B97025377BA1C26FACCB671865ADCC679366ABC4C0"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\form\\Field.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "3BDDFA8C2A95DF8C2A29C3EF56C005E51358788B9ADCA527B2FC167F41CA97F7"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\form\\HourRangePicker.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "E83AA2AC2986F4D857966654DA6CD8539EEF5E5A8931F3F576DFBA31457C8DDB"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\form\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "B3999AD3CD0FAD57C0917CFFED285F3C01942EE37CA086BC8D767DACD321545B"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\form\\RequestPortalPreview.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "F3EFB8A86691A62516EA84AED8AC9CB3667FD473FB167722FF8DE9E27196722A"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\form\\SelectAssetModal.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "54C206C50C27C45DFD1DCBAA6BC47A61A2FC1EC5D63163D4C87A575618E5118D"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\form\\SelectForm.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "8483D68A983BEC11F8FDFA04A418D1787E8FF1B1C1072E8D347D5DC439A760E5"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\form\\SelectLocationModal.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "97D7DFAE179C7A4E28F481CB92173C0B65F8DF346B2D3DAF77528ECA08676C92"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\form\\SelectMapCoordinates.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "DDC317763C808EB37E0B73A46CB34793A89E3313DC832FFB441EC35F7D0E48F4"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\form\\SelectPartQuantities.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "F13DCAE3A4B15F0E385C676E1EBADEFD7C20A49D483CACA769D74A1E5DB6AC15"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\form\\SelectParts.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "A7CE37548A3B98982B8330CA86E6DA4235876AC8886081E8983B6AA4BB9F1E92"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\form\\SignaturePad.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "4B0D06945754C7268D07E645C681BE64C445806E8BA76A7D6A39078C8C67ABEE"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\form\\SelectTasks\\DraggableTask.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "2C5A9E5D48AE1B0A499BCDD7EB8231D4D16661CECDE2A7766D5E3F8D3450E36F"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\form\\SelectTasks\\DraggableTaskList.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "5ED57A6E6471096128526E6245883204EE7638903BA15D1607D957164A9DF8B9"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\form\\SelectTasks\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "A04891DBB42E14201FB30C71ED36EC754C3A701FF8FDCBCCA42A0D2A9615C6D8"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\form\\SelectTasks\\SingleTask.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "A56795747E1CD865F00C4BEB7F1349798E71B46F0F161D0EAE6C50E7EDC1C2FE"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\Map\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "BFA6D61269D2A26D2765EC67BC2A842A213F7CEC6D66B0DB3E485F65856EB1C0"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\components\\Map\\mapStyle.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "7B723E32854E6912FA9C2269D6CFC4F0723F7B00E9D769AD90BB34C04F9E544D"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Files\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "1C17B7A38A6CFFF76E7B30460B3AD1F098593928409FB69DE35F94D965E158F3"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Imports\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "47D7FB173C75E50B1B423E3169BECBB66B9071C7D2F0C82822AB2EE63AB39FC6"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Inventory\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "3A56E7D2BEB01AFAD9C2A08F8A1A6898B2F6AE6975DBAB75837F62E278224527"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Inventory\\PartDetails.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "A28A32AB063C2091E80E9720BA86B482A688BBA51EA5DA04909227F66826AA5B"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Inventory\\Parts.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "5C429720114E544EBE3A350D280CE77FE92F24F02D41176963A438CE664C0D30"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Inventory\\RestockPartModal.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "7C28498AEE94E2030F69FADBD4850217B6AF1A7EF87402B90C5B6B581212ACF0"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Inventory\\SetDetails.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "1AD2D8EFD77ACE9C93CAA83D44E348B1EC5D53E7C0E3D30A8741D01F6D889388"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Inventory\\Sets.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "B1ADAC2567EC0275914EA0ADEC52D572BC7A5F5C8CA7F2C6E438C4D43DA1479E"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Locations\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "DA81FBA2886830C316522A656069BFCE22C141C7C87D93696488F1D89CC70137"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Locations\\LocationDetails.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  true,
+        "sourceHash":  "B9A73D857714A8311A7743B20FDB4E945014C02B2E5196F502216D5493DF4BF2"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Meters\\AddTriggerModal.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "C1A5E3F39403A7587179A6C460B076F6F15747BD10C4446E654446A32E0A83F6"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Meters\\EditTriggerModal.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "B0E317E3957EB5B5542E527DCB6D945B278BDA5A943F9F7370D2EA25A607B454"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Meters\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "AD604866E536A4F31B1C799C2326725E7338E9FB6C5C28EA9ADF0AAEDB3BC6E3"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Meters\\MeterDetails.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "45542B0170E59F44482A476A62E61577B2DCE45EC16A0E06EE81E7DED5DD1D12"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Meters\\MeterReadingHistory.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "98E9615910483F1E3B0DF6F9512A98D0C362F89BF6C6DAD3014976C6B5FD715B"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\PeopleAndTeams\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "60A12B0CEE7BDE580BA32333A8F85CC0B26A1434A8C21C9DEA6F2B9438483A04"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\PeopleAndTeams\\People.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "FD2217B66A8A9B877A1AE064C5A085989E08724A8B9E681FFBAC04C2F513E64C"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\PeopleAndTeams\\Teams.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "39953780F2B3DA0D358067A6152725C43A47009F9AC1652FBFFF12AA62DE5B81"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\PeopleAndTeams\\UserDetailsDrawer.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "538AB54B9F82A091024EECC86432361C6ABF1892232AE9A74DCB694B322859F5"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\PeopleAndTeams\\UserRoleCardList.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "37313F531AB0E4C56F03804BB47E797B3D6F50559DD70E2F19AD9A166D4C5A60"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\PeopleAndTeams\\components\\CreateUser.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "75CB0E9BA09978C07F8B097915E3270AF73AE17C8516A00E066705B002F9297F"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\PeopleAndTeams\\components\\InviteUserDialog.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "A68F48919396F21285FF421FE1FB6AD2C2BE7D263933B190F3A1681F0563318C"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\PeopleAndTeams\\components\\ShiftConfigurationModal.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "22609341FAA9F0499E6F83F28577665B03854D7D36DFB34D36C3FDC3A88E34C2"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\PreventiveMaintenance\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "462A22BC8CD5614C1EFDFA9F24958E922AF9FA5C7BA2476E1B3E4C7FF572AA63"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\PreventiveMaintenance\\PMDetails.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "DD7AC63C4797AA4FF3105BBF9C2FC4320FE3D9845C2E76E34EC26950B88BB469"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\PreventiveMaintenance\\RecentWorkOrders.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "EFEB748CF89E69A4BB505A9F4B28977785EEC6731DF43CAD7797F79D534E942D"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\PurchaseOrders\\Create.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "0B4F9F770F3A8DBA7836291AC172024CDE2810E4C6835494321CB9892FE9BF2B"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\PurchaseOrders\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "AD36878412FC8FE41F94021647F9E39502334130AD59CA2FF28F0B03B098B3A4"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\PurchaseOrders\\PurchaseOrderDetails.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "92D2257198559B05D0C4D6348DC30E4865B05C7E5298446FE1D1DF99E68C6E5C"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Requests\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "24DEA7BADECFDDBEBB10DBB8F2E82178C71D1274E3724120473D23AF4D4FDD38"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Requests\\RequestCancellationModal.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "7127EF652E1107EDA88B069BBC3C8884C00047D6134E28E43FE236D3663E7B9E"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Requests\\RequestDetails.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "7DAFC85E7680CE01B39CF841E9A9826E798DFFEC918D14B9E3937ADFF11E4946"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\FieldsConfigurationForm.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "038E9C8E017675E992AA42409814F7390D73DD54E5BA479C524F8EB41175E161"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\SettingsLayout.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "A59EEE06CC989E7095BC8D62A6B949C7FFB10A7CB4E2F4016465BFDC94784230"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\Checklists\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "257D64658AD6B39D1D33B4CB9E422090FE7D252CDA75612C77AFFC200B8AA175"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\components\\GrayWhiteSelector.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "720BCD891ECF2C572898BB2B5D49C6119F3FAF09B008FFCB81BABB6EC0B8BB0D"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\components\\SettingsSection.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "73EB424B12C47631E2973776382CFD4ECB73BF08B965638E3896CD5F0AEE2557"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\Features\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "5421D84F636960F8F2A2068B3BEF23A0F3F326C9EC85CD21F416B113E72A627D"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\Features\\Asset\\CustomFields.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "2B4BEE42BB69B88E9C40E8DBC5458ABC87CC22CCFF4B1E9DF3E9DC9E366A7E5D"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\Features\\Asset\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "D3E0F8C62E6AE153F836CF906082F7341743646FB4AA5DC443913524AF400EDD"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\Features\\Contractors\\CustomFields.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "3121841BD5C2F25C282EB09FC52A1B4CE9EA92118B3C6C30AE78B75DFCF76635"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\Features\\Contractors\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "60450BDA6E4BC693D5950842978AE830626619DFD04F2E3CBBC4E06F184BBE56"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\Features\\Location\\CustomFields.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "440A0BCD303DD79CCCD0F3A3C67C564A8F31A1875574696702CF75B31780D157"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\Features\\Location\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "55088C3D81FB336899288FA553B3A0330B4BE9F8FD5CCBEA033EB175BF746C93"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\Features\\Meters\\CustomFields.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "59425F91F7C0ADBA3536149AA0B903D22F9B7D48D3D68AF9AD90C5A7E6FA5A17"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\Features\\Meters\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "2464FD207EABE9532AD14F816021D5161A0CB1A25699B1C82335712BB0D7EF1C"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\Features\\Parts\\CustomFields.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "DE887D400BA8D466E9B9DCD2341AC87C048F9832CB789E291C0FC8305DF68AF4"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\Features\\Parts\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "C5DEF095D8967B1699C7DB2C861A137B22C3CB441A76061955FDFA7AA34B1E41"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\Features\\Request\\ConfigureFields.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "1DD35A85269177D7F792D4B08500BFCF185F67500B4C55E07E4DF8CB8BF29BA0"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\Features\\Request\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "F9F8BEF6058EDFC53BB569CFB4B6FB24344FF739D846B21AB989E9949985BF92"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\Features\\RequestPortal\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "E5DBB60B73042086ADBEF8CE7AC3482B6973F0621CA377EAD4934DA134AD7AFC"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\Features\\RequestPortal\\components\\RequestPortalModal.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  true,
+        "sourceHash":  "FF52BCEBA6FD1224EF67837B080CA43B952515A50869625DC2A95EAA982AE2B8"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\Features\\RequestPortal\\components\\RequestPortalTable.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "4378408F453B21B242FB9EC89DEF2203F2E31FE76B626BF6F41520FBF49E4F50"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\Features\\RequestPortal\\components\\SharePortalModal.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "2D91CB85E474D965E8816CA57DFF8499D0725F7BCE75392C0FB3176BA97B5C91"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\Features\\RequestPortal\\PublicPage\\RequestPortalPublicPage.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "B99B1E4ACF1DAF495B8DD5E399592F8F025EF14A8AED4017A6D8180D9F4D28E9"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\Features\\Vendors\\CustomFields.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "7ABCB927E1AA27D87304FC826800F21E938D97877E9AAAF7BADB7AA5D79C4206"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\Features\\Vendors\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "ADAF246C0AF28AE88E8543105D82067F37F29BF9B587224D71257AD47AE9F66D"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\Features\\Workflows\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "B158D2DB16CCF9CC4D679EFDBC05CD75274B521AD3891A90E99CFF7BB4FBC871"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\Features\\WorkOrder\\ConfigureFields.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "EB3D8C5DC81A005DA7F7583A246C9A2ACE3CC00F3D46EA29CFFEABE8BFFEE400"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\Features\\WorkOrder\\CustomFields.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "323ACF0BF8C1192C1D2639DE5D08DB4FE4469B376ED0F0056CE5A3EA5A08D342"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\Features\\WorkOrder\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "BA522E4299C36D53A83B7F93C507E5F1E6E1ED87EE8D309E2A3FD4EECBB1B76B"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\General\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "EEF5B4C072B72E65C57900B2A74CB6974E046870F94CCA4A58025035BDD2F0D8"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\Integrations\\ApiKeysPage.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "BD8AE57ADF4E9D7D39B2671F171546A70CF29E391D2D89BD02E90B163DF6AB33"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\Integrations\\Connectors.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "D379CD2B31B07846C43AF55955C5A86777497519917A7DF2AC64CEDEA472B01D"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\Integrations\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "9D0423FA37C74F2E6500171138D24212D4FC7B21CE26D13F696755B0EF13CC9B"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\Integrations\\Webhooks.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "9D2E40C1A938BAC7627243A1A72D811CC327D04D491C9DE25536C8773BC7A98C"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\Roles\\BulkActions.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "DFC7B579616F01CB06AFB0DABD4EB0DB80395A82F61F5F5B6967F25BD02145E1"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\Roles\\EditRole.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "1C268FBFE6E1D5D44949F1DCA8AF9B7E092EED5DE6E5CADDBE27B1A36B9891DE"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\Roles\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "095354CC7A02ECD80EBC789DDD841E9B471737373F49B43CA8C4B6A2719ACD27"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\Roles\\PageHeader.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "4D747BE63883088A75E789B4FD12A83BBB3A4737F71B079254579D92AB451782"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\Roles\\PermissionsMatrix.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "C8C3748B6980053D9AA2B9388E953386A1F76DA365B4126C355267BF333A3D94"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Settings\\Roles\\RoleDetails.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "F81C08519710E494D31376DD0BD4BFFCB9B92499CC8D118E15C82269D4D17A99"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Subscription\\Plans\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "852669E06CBF4F77DA4763A691B94C6B628914A879BB26277C63D0910949C86D"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\Subscription\\Plans\\PlanFeatures.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "9E4006DC88720B5C0DD9D10D771341BB8B625D16B19249B9E35E09DD70EEF4F5"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\SwitchAccount\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "675F1556D2594EE2E196B067F487BFE1FE27C813D36BE5ED10AC915F425E96E6"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\UpgradeAndDowngrade\\Downgrade\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "71C19F33B29E3BCBA2CBFDECB6F7E283333C20582A302FC8A0F7C28BB25F8CD2"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\UpgradeAndDowngrade\\Upgrade\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "5466E7564A4EA361F277140388BEBA83A20CABE43BDF2A026FF78374F90F2FF7"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\UserProfile\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "D6E61D5E93474F4D5E9A89D8A783226E8C43FDFC5515EF92966507EDAFE508B5"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\UserProfile\\MyCards.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  true,
+        "sourceHash":  "E89D90396970EEF7BE6BB7309990C5889833EEBD6B0AE7C467814EC3B3D6835F"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\UserProfile\\ProfileCover.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "FFDD7CFC11635D2C2817D2C466221A95D2BB2410CF7F5A7B072EA4BE8CBEF48E"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\UserProfile\\ProfileDetails.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "53F59FFD4596281971D2809061088845D91FD04C3CFF4C1E736166FD7BAD5224"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\UserProfile\\RecentActivity.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "8F66BDE206E7535D731B3F933407DA67CDF3CAB600924DCFE78E905A0CA59B4D"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\VendorsAndCustomers\\Customers.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "DE0FE7E9950A37927F1AF4C6A264900668A61526BD687EBFAFC6490C758778BE"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\VendorsAndCustomers\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "08D6C2B01D6602B67096D6EB60B8EF838DFE49E1CF4079EDF8A8A7CE68D2DA21"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\VendorsAndCustomers\\Vendors.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "FBFCC703C18AA3CBEF157815BF5E3C5B14F08537C0927C26C1CB22F749B4525F"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\WorkOrders\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "6F0F5C35329F5CE2ADE096D54CE16B7E0FA36141154A6693E80D5DEAFB48042F"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\WorkOrders\\Calendar\\Actions.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "094EAC7A6D487DE72059801516BB8CF1175B44730FFCEB92791835DE52C7B8E0"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\WorkOrders\\Calendar\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "64F1F0E23773CD2376D95745C226A3244A32572DAF3A32239F34365256604948"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\WorkOrders\\Calendar\\PageHeader.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "4D95B652C3E3FA4D4B53222D06453D8A2DC0BACB17EE7722F0F595D7838599E3"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\WorkOrders\\Details\\AddCostModal.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "452A85FB12E7ADBCD78D0294EC43331320F1FA5E53DD31F43FFDD1F860E2C531"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\WorkOrders\\Details\\AddFileModal.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "8515BA995C371BBDA755FD2FA64BEC21782767D55A0A20EFD323508540A9624E"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\WorkOrders\\Details\\AddTimeModal.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "A92936622213EC7EAB1D29BBE02A4FC1BF0D2DA32512B8AC2BA5015383E172CE"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\WorkOrders\\Details\\CommentItem.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "142344BD858E1DF723A6167C242373EAD085856EC11E75B4BD953E9EB23B1A34"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\WorkOrders\\Details\\CommentsSection.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "66D1271DD55F22E2555E88F8FF77B8A7F8BEE5AF8128F6C86AA0E00C3282D1F3"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\WorkOrders\\Details\\CompleteWOModal.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "A0667E54939980F870F63D4906BB35BF1D87B4E6A7A198A732C124B7F16CF491"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\WorkOrders\\Details\\CostSection.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "F7E07116B07E445DB0EAFF1467A52F2EB8EF010AF15FFA50BA79CBB98EC9581A"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\WorkOrders\\Details\\LinkModal.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "103E7BD2AAEA1BD64FF2795739FE83F0F4AA86A5038FCF3E0EFEA846B3E4C2D4"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\WorkOrders\\Details\\ReportConfigFields.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "FAD34ADEF3B502FA8678E96240CC52A590087D54FAB4412B21F93A973E0DD035"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\WorkOrders\\Details\\ReportConfigModal.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "29BB1C66C37BD61291C9D339473C3A14A33E7D043B752B8D0708FC78F210D634"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\WorkOrders\\Details\\SendReportModal.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "A0579E1E626CC5B4158FCD02A17C0B6330700F0C6CCDBB6C4DEA154C056F8F44"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\WorkOrders\\Details\\Tasks.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "EEE12B2FFB15AA5D7431B99171EFA2CD77984EA5317084F3218A4559E120D47F"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\WorkOrders\\Details\\TimeSection.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "8277288A1F78242E81E6714A3F43B91FF75C86DE3098D18492F85B339D066539"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\WorkOrders\\Details\\WorkOrderDetails.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "5220FCABF79D42A93400A82A7B837A5511E61DFAD1F38650C7F1F7C08F0B18C1"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\WorkOrders\\Filters\\CompanyFilter.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "E8983AF69993647041D1B66986B2AF62626FF448A1330F1F9E903DE5A506CFA3"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\WorkOrders\\Filters\\EnumFilter.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "6971A2ECEF90F54D947090369F351215486855E89DAD11B26412CEDAB44D3431"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\WorkOrders\\Filters\\MoreFilters.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "4F28EDB76539F7E3099B67BB42D55606A0B8990EE949E470BEDE2E657259A356"
+    },
+    {
+        "path":  "frontend\\src\\content\\own\\WorkOrders\\WorkloadView\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "F7F190509FCCC18EB9DB12E6EBD2FE8E699040A8DC6A34179EE2901E3A399672"
+    },
+    {
+        "path":  "frontend\\src\\content\\pages\\Account\\Deleted.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "66CE51FACEEE293648F8DA26214652C9CF0691632039B073FFF738E2B89CA03A"
+    },
+    {
+        "path":  "frontend\\src\\content\\pages\\Auth\\Login\\LoginJWT.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "A4248F092CBFCA9CE1B7A6B2E2AC149157ECCE2B2F202DA0B6D6B23D220624F5"
+    },
+    {
+        "path":  "frontend\\src\\content\\pages\\Auth\\Login\\Cover\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "3FC56A5C3BDF3050656EE289ACF881C6B042E2530E22A687E6C240AB230F1BAB"
+    },
+    {
+        "path":  "frontend\\src\\content\\pages\\Auth\\RecoverPassword\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "F394842D427FAF3ED51D301F18B12AAFF66652BC4FE5434352C2933569FDC15A"
+    },
+    {
+        "path":  "frontend\\src\\content\\pages\\Auth\\Register\\RegisterJWT.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "EDC3E5542A3B0BD2394CCF9832C9CDEA9221EE33853B0E877FBF1C879D446A4A"
+    },
+    {
+        "path":  "frontend\\src\\content\\pages\\Auth\\Register\\Cover\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "5E5F8D185C692BBBA7E110AA0E95F790217390F25291A8DCFB433E4C1A51A7C1"
+    },
+    {
+        "path":  "frontend\\src\\content\\pages\\Auth\\Register\\Wizard\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "62A3F8559BB8B0F3D9114BECC23F35DCB4C181E988F4C5E8E27D27B2D54081B0"
+    },
+    {
+        "path":  "frontend\\src\\content\\pages\\Auth\\VerifyEmail\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "9D1FCFF6E2624B1838EA1374542BF6ABE3C27CCA8F9FB94A4BF5B507AB349565"
+    },
+    {
+        "path":  "frontend\\src\\content\\pages\\Oauth\\OauthFailure.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "B581AAA0DFF00DDCB332EFB4F6EEFEB99DDDDD7940A7AB612593F299AE3BAE22"
+    },
+    {
+        "path":  "frontend\\src\\content\\pages\\Oauth\\OauthSuccess.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "1A14A5DF16D2B19F101A3DF6B0F491BC81959CE286FB42408470DC30E43425A7"
+    },
+    {
+        "path":  "frontend\\src\\content\\pages\\Payment\\Success.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "F8E6C289E2A34B95C7D9F1BE4B9BCFE3241306684F0B872D8BA4D9D6F95AE293"
+    },
+    {
+        "path":  "frontend\\src\\content\\pages\\Status\\ComingSoon\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "4891119EA9978BA8E6FAABDA37C4C206A27C0BA19511C81066A83B25472833B0"
+    },
+    {
+        "path":  "frontend\\src\\content\\pages\\Status\\Maintenance\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "FD69BB9B9F6200DB815E64AC8DEF55072D67BB3A9E8B9F86A162318258881185"
+    },
+    {
+        "path":  "frontend\\src\\content\\pages\\Status\\Status404\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "AA23CB1B4F9E13B34E94D1F12721EE22E262A116E93D7593D6E252812781F79E"
+    },
+    {
+        "path":  "frontend\\src\\content\\pages\\Status\\Status500\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "BA47601370F4DF94382D22283EFFFCF124B53718853E269068E13D5C76E2BCEC"
+    },
+    {
+        "path":  "frontend\\src\\contexts\\CompanySettingsContext.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "27E1CD4BE1BDD4627A63865F1D532AAAA5ADC18B976660EF387CEF60D49C8F67"
+    },
+    {
+        "path":  "frontend\\src\\contexts\\CustomSnackBarContext.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "C2C0041D4C3AD34E08B98B207BEF627C89202939F72E33EEBA151206628E9161"
+    },
+    {
+        "path":  "frontend\\src\\contexts\\JWTAuthContext.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "14B8884DB97AE00274A64BE597B413B0AE2521C809D030ACC221E0E5A47263A9"
+    },
+    {
+        "path":  "frontend\\src\\contexts\\SidebarContext.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "A56FCA9E7C228E71CDB688484838B9E75B665B324F67C03E3B092B84BDF92569"
+    },
+    {
+        "path":  "frontend\\src\\contexts\\TitleContext.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "1B276959C3A848FBF61E2948DB45426AA394BE61599878437B13AF36E1C518D3"
+    },
+    {
+        "path":  "frontend\\src\\hooks\\useAuth.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "916C25696E5C26D51FB2A2522DF787CF6620BCE6F74DADE76F6C572E95AAA637"
+    },
+    {
+        "path":  "frontend\\src\\hooks\\useBrand.ts",
+        "extension":  ".ts",
+        "legacyBranding":  true,
+        "nonAscii":  true,
+        "sourceHash":  "0516238C0B8F09734FC0714683FE84BF390FF503A4AE47537E6DA1A93185A5B2"
+    },
+    {
+        "path":  "frontend\\src\\hooks\\useDateLocale.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "D7769B1C367E6F69A1E9BF2F907BF9165F0CCA54325F3612A910F22A9E1F789F"
+    },
+    {
+        "path":  "frontend\\src\\hooks\\useExport.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "A6626B3CD2F0FC8E1703919ECC558BD46C5A4A7000329404D2FB98DB37F7C506"
+    },
+    {
+        "path":  "frontend\\src\\hooks\\useImport.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "A2149F969806B54A6F5BA57DD7BE6F0148DB471D0E17C51D0F18322C60701B9B"
+    },
+    {
+        "path":  "frontend\\src\\hooks\\useLicenseEntitlement.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "23217A0CC7C85ED4B01165C39E1F23D7AB414B5FEEA874C89F053B4AD4D9EF4F"
+    },
+    {
+        "path":  "frontend\\src\\hooks\\useMobileAppPrompt.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "C5B317607F520BE0002797E7B08CD1CD89488BDC0643628316E99D08A557D272"
+    },
+    {
+        "path":  "frontend\\src\\hooks\\usePrevious.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "7698893B718D1A33A6E7555EB6C1F1ADA5ECAE7BD4ABF4C2BF816ACF16418CF4"
+    },
+    {
+        "path":  "frontend\\src\\hooks\\useRefMounted.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "F86182ABB6C0D91A173DB8C27F548023F04BE593E5E358777080AF3831700740"
+    },
+    {
+        "path":  "frontend\\src\\hooks\\useScrollToLocation.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "8317E83F8948D47A18FD7874F2AFACF9A65B8BD841CDAB16732C0D58018C0683"
+    },
+    {
+        "path":  "frontend\\src\\hooks\\useScrollTop.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "435FB201C94CE2D889E5AE49E47F5E91875077FD0C72B5539BF45D53CDDA8D0D"
+    },
+    {
+        "path":  "frontend\\src\\hooks\\useTableState.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "DF9C815A7E3170B28DEAEC12317EB857AAD6E88A221C3BD2D832DC7566F5F3E0"
+    },
+    {
+        "path":  "frontend\\src\\hooks\\useTableStatePersist.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "5C45DB363E40C8C299E6B084FD70E19AF47AECA25D1556080C84B30BCAACDF04"
+    },
+    {
+        "path":  "frontend\\src\\hooks\\useWindowDimensions.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "40D9AE9F073438DA288CB6A179D01E717E4120D66260A65336398317E05DC1C1"
+    },
+    {
+        "path":  "frontend\\src\\i18n\\countries.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "43E7FDE39AD37DC4E9F73DB34D8F5477394249B365895AAC650D9E3A5C8F5346"
+    },
+    {
+        "path":  "frontend\\src\\i18n\\i18n.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  true,
+        "sourceHash":  "644E5AEBC3F72D3005825FBFA6303A3BEF458AA77CF5DCCEACB4595A55ED9D4C"
+    },
+    {
+        "path":  "frontend\\src\\i18n\\translations\\AGENTS.md",
+        "extension":  ".md",
+        "legacyBranding":  false,
+        "nonAscii":  true,
+        "sourceHash":  "57EC1BB5B3EB2FD858D551D2EFCE0B0D173260A63E782C9E53D5B7F788C07FA4"
+    },
+    {
+        "path":  "frontend\\src\\i18n\\translations\\ar.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  true,
+        "sourceHash":  "1D44AD84EACD7F209BDA11ACF4EB42D087A4A36BAF3AD2ED9D3FB10507BD4993"
+    },
+    {
+        "path":  "frontend\\src\\i18n\\translations\\ba.ts",
+        "extension":  ".ts",
+        "legacyBranding":  true,
+        "nonAscii":  true,
+        "sourceHash":  "29D086ACC8EF7F4652EACE39B61B6F976D13409D353D4B32710ED21031E07538"
+    },
+    {
+        "path":  "frontend\\src\\i18n\\translations\\de.ts",
+        "extension":  ".ts",
+        "legacyBranding":  true,
+        "nonAscii":  true,
+        "sourceHash":  "42C86C15B9B49D469F443BDAE31BCFD1D493FF4E0BF810D9B45637C183558C15"
+    },
+    {
+        "path":  "frontend\\src\\i18n\\translations\\en.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  true,
+        "sourceHash":  "211DBBBB496CAA4878EED444C1A77E3CF85C8EE670D44E52F414A5ECA52AA06A"
+    },
+    {
+        "path":  "frontend\\src\\i18n\\translations\\es.ts",
+        "extension":  ".ts",
+        "legacyBranding":  true,
+        "nonAscii":  true,
+        "sourceHash":  "630473839C3D419118BF1690E693506D5AF6B1AB81469C11A3D31E5ED94EA2BC"
+    },
+    {
+        "path":  "frontend\\src\\i18n\\translations\\fr.ts",
+        "extension":  ".ts",
+        "legacyBranding":  true,
+        "nonAscii":  true,
+        "sourceHash":  "805E77C12D7CF85E99C4EB25715FD705C9CB2AEA43154467DD6EE6A53E2FE9D2"
+    },
+    {
+        "path":  "frontend\\src\\i18n\\translations\\hu.ts",
+        "extension":  ".ts",
+        "legacyBranding":  true,
+        "nonAscii":  true,
+        "sourceHash":  "678191C1039C971A33E18064F36D894021F9B0AC329B7B7927B7F4CD0C740006"
+    },
+    {
+        "path":  "frontend\\src\\i18n\\translations\\it.ts",
+        "extension":  ".ts",
+        "legacyBranding":  true,
+        "nonAscii":  true,
+        "sourceHash":  "6B3D8E275DC716A53E65CDD3B1C17FD8B45FE96AFC9C3943E4657D8FAE6D7D32"
+    },
+    {
+        "path":  "frontend\\src\\i18n\\translations\\ja.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  true,
+        "sourceHash":  "5C1603D63424F58D1273349EF396D1E14F88C3F7E61F6677CA5CE1BFD58A0F58"
+    },
+    {
+        "path":  "frontend\\src\\i18n\\translations\\nl.ts",
+        "extension":  ".ts",
+        "legacyBranding":  true,
+        "nonAscii":  true,
+        "sourceHash":  "E94C85B7E23F39F185F0E0E8C2A8C2E4CE0E9FBE8519EBBD3C4A2109E8B4C800"
+    },
+    {
+        "path":  "frontend\\src\\i18n\\translations\\pl.ts",
+        "extension":  ".ts",
+        "legacyBranding":  true,
+        "nonAscii":  true,
+        "sourceHash":  "283503DEE893DBFE815B7D5D8319992DE9674BBD753022900AFACB3B36971E0E"
+    },
+    {
+        "path":  "frontend\\src\\i18n\\translations\\pt_BR.ts",
+        "extension":  ".ts",
+        "legacyBranding":  true,
+        "nonAscii":  true,
+        "sourceHash":  "B1F0B7DC7DB315721D6F2DAFB0DD5C9FC17006821FF07E147B60C7DC1F28A5C7"
+    },
+    {
+        "path":  "frontend\\src\\i18n\\translations\\ru.ts",
+        "extension":  ".ts",
+        "legacyBranding":  true,
+        "nonAscii":  true,
+        "sourceHash":  "6EF96429DEE0F94FDFF5270EF92216A0361DF99B8C807B41545CCE238ADEBF2A"
+    },
+    {
+        "path":  "frontend\\src\\i18n\\translations\\sv.ts",
+        "extension":  ".ts",
+        "legacyBranding":  true,
+        "nonAscii":  true,
+        "sourceHash":  "A3E34C96693C9A9B8013BC3C0631CE51C2A37A6F4D44B9E753364FCB7C4A2835"
+    },
+    {
+        "path":  "frontend\\src\\i18n\\translations\\tr.ts",
+        "extension":  ".ts",
+        "legacyBranding":  true,
+        "nonAscii":  true,
+        "sourceHash":  "232CADF08143CAFECD32C8677AA8C44A7D49FBDA2DC96E9EB5DEB4A5165C8848"
+    },
+    {
+        "path":  "frontend\\src\\i18n\\translations\\zh_cn.ts",
+        "extension":  ".ts",
+        "legacyBranding":  true,
+        "nonAscii":  true,
+        "sourceHash":  "23006194D31F34AE8BFA4EF3D24134E6C8F3C8056EB7169D796538763FCBFAC3"
+    },
+    {
+        "path":  "frontend\\src\\layouts\\ExtendedSidebarLayout\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "1229394DB8BBA7B00D78BAAF185644A54127C86BC521BB962A625D209A57DBA6"
+    },
+    {
+        "path":  "frontend\\src\\layouts\\ExtendedSidebarLayout\\Header\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "D10A2CE8B6EB7C994A922EE46D2E1B8F0E807697444F41DEB12376DAE9E39AE2"
+    },
+    {
+        "path":  "frontend\\src\\layouts\\ExtendedSidebarLayout\\Header\\Buttons\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "CFF84D01299611FB7107E5E8E0A3FCC673964D85C0F8680428EE677E08A801B4"
+    },
+    {
+        "path":  "frontend\\src\\layouts\\ExtendedSidebarLayout\\Header\\Buttons\\Chat\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "0C175BBDFF029E7D80806B7B36BC7CDAD4A3E725D124E5E4E2B95E59AAD984E5"
+    },
+    {
+        "path":  "frontend\\src\\layouts\\ExtendedSidebarLayout\\Header\\Buttons\\Notifications\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "181DC8E8D62FECE748916C1C94CDEE2F4FC7B429AD9D7D2F167A8BA2BABF2EF9"
+    },
+    {
+        "path":  "frontend\\src\\layouts\\ExtendedSidebarLayout\\Header\\Search\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "C37DF15C65E92DC4D20D5243DE2677031E5A5C9D2A57A8D37BAD2C17F0F79CB7"
+    },
+    {
+        "path":  "frontend\\src\\layouts\\ExtendedSidebarLayout\\Header\\Userbox\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "6CDDCD4D5E53F39FF2E1CF037F9E37C269142B235E973A11D7E07E3A4745277A"
+    },
+    {
+        "path":  "frontend\\src\\layouts\\ExtendedSidebarLayout\\Sidebar\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  true,
+        "sourceHash":  "73D78D900A29B9EFE1430D2EFA484621FA712BEC369D38FCDD44A8926C201809"
+    },
+    {
+        "path":  "frontend\\src\\layouts\\ExtendedSidebarLayout\\Sidebar\\SidebarFooter\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "8CE23E0D1E5B1347EB8312BBF12F4AF432EFB70E20E26E85CC99C68B4E5C26A4"
+    },
+    {
+        "path":  "frontend\\src\\layouts\\ExtendedSidebarLayout\\Sidebar\\SidebarMenu\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "4FFDFFFF2AF00A50F21D8526FB064ED46192B6B4ACA319CF152FB3B260C5940B"
+    },
+    {
+        "path":  "frontend\\src\\layouts\\ExtendedSidebarLayout\\Sidebar\\SidebarMenu\\item.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "085F167B21933C0000A1653F9ADFACE43621770ECB9703A05E0450D9646C656F"
+    },
+    {
+        "path":  "frontend\\src\\layouts\\ExtendedSidebarLayout\\Sidebar\\SidebarMenu\\items.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "277977D47A8F8CD10D566F74E6C2E24CC28F830AB80D5C400A623E9AF55B0075"
+    },
+    {
+        "path":  "frontend\\src\\models\\calendar.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "BAB146D971B20B588DF4539DB351F55AD0F11BC19D29B42227539FF0C9D402DF"
+    },
+    {
+        "path":  "frontend\\src\\models\\crypto_order.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "916BC732DAD4B7EA8C9CE4CB3E16B71ED99B3FE18586FBD80925D91EA0A38950"
+    },
+    {
+        "path":  "frontend\\src\\models\\dashboards.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "00330999759B925CBE4A3F7F56587E52219EB908BE227148D2A2EBF2F0740B36"
+    },
+    {
+        "path":  "frontend\\src\\models\\invoice.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "748EBFD7D69ACBA51CDF4DC14F037246FC6699BB0F404DAD21A5D6EA7F0381F5"
+    },
+    {
+        "path":  "frontend\\src\\models\\job.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "759D960D54EE72BB272125071F5D7C9A2DA7D83653E1EFBCB77276E926641561"
+    },
+    {
+        "path":  "frontend\\src\\models\\mailbox.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "2D6919BB4FFAF34642FA2E99B494AEF28D7A8502E70F70634995EAAA391691C0"
+    },
+    {
+        "path":  "frontend\\src\\models\\product.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "2E836A2A8FF59637A6EE3336CD92F5371ACE26B7BC0D845C420F3F43052BB6C0"
+    },
+    {
+        "path":  "frontend\\src\\models\\projects_board.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "FBC8F28AB212676F2A153E77A5E1A4CF48335DDC1F8382655861DD6268EBF6C8"
+    },
+    {
+        "path":  "frontend\\src\\models\\role.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "3FA5907AF0916C05FFEE8E8786BC643317E24F928ABF4D10961164ACD25E363C"
+    },
+    {
+        "path":  "frontend\\src\\models\\user.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "0FF2EDD440F3BA419D766F1F7A5251058257FF638D41D829EAACBA9DB1B7CC5E"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\additionalCost.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "4E1158CA4306C6861EBEB93BA39E013F1853CE1A862CA3B1B5CE2142E8677DB7"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\apiKey.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "0B8374110AA0CD09EE7087041BEFDE1CA35A1453DFD37D8401AB4D336920E2BF"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\asset.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "A581E721B3FC3A1CC59021CC38B2C510F99B6F69F603EA23FFD2A1BF86E4D0CB"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\assetDowntime.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "ED1EAA2089CB8AFA1E815A3F9911490C2BE2E90ECA1DAE58003975378FD6ED94"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\audit.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "F1A3210989B362844BBA6A6E12E87651B5719DE2AC98EC3930C0108FF8AC0DB8"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\category.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "ACDE8FE95636C761645E7C17B98DAA808759566ECCA37D82BED71C5052CEF0CE"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\checklists.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "706901CFD5545C0842F3C9BCD3C2354F283DD508230C28716B9991E083220BFA"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\comment.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "759CC306C00BD050DEDD9759C4AD4A4D6C4859DAF459F00C29BE525DA03967CC"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\company.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "6B7A6B38729B889BEAA6B46372B656B4BDDA107B7C3792F09A69D95ACD25E24E"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\companySettings.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "760BDBDD8A459A8A2F7878E8996759D360781220746EC5D2FBD44391192323C4"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\currency.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "DA78A776778886E0162DFD25018584E149447E7F9DA19B8E9F983E8D68ACADB5"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\customer.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "8149820734615947957CAF0557B3F2D295A0AFB5F70480B9E7A2D91AE9EBB4E1"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\customField.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "0437B13F4818F5B28BC832F48635BB391E34D082CA7CF98C7FE1F6F1358C065D"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\fastspring.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "0BC10E0146196A2AC2483FBA4306E2CA67264187883A72810F4A8D1A5B13AFE5"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\fieldConfiguration.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "3E53927B16532F2F36E328ECCD3D9C18CD53FABAC2CFCA0A62B430AC909BB54E"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\file.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "698B5CE155C3D791D0340C2FC960F72C5C10F90F412657C06B5DC77E27131AB7"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\floorPlan.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "4D3F62BFB7AD976FF6BC69F8EE6918A770044D3CA86DFBE5A44BEC11534989A7"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\generalPreferences.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "DE75B720EF30CA3A8DD1029B1D0C367D7C01AEDBF5DE3BF763ACC60B152341D4"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\imports.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "03288DC055C5F9A436A81A8F6F9E7840AA2979B16447605186BFED0D43E0E10E"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\labor.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "C5F9B18F859B7167DF047545E3ECA0A51F456E8922E9AF89022D60295D6802D3"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\license.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "42A076BED02E212473D20CF566D36558C4775A2825C4919C87130E5568DF9CBF"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\location.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "E1BC5FCE5D0C1B5231C46ADA6D6383677A4B57EBB7F27B5BBD5A9F0B99238220"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\meter.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "BF393C2B7597A69E2C86F8F24414E9EC74F9868CA14D1F938F7F71921634808D"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\notification.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "2B5ACDDF9BA73A7B7DFEAB879EA9BBD900D4EAB2B7D35A443497BE47F35C7806"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\ownSubscription.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "FCA9E5306607B3859038A8C1C5F20A23DC37670990BFDFDBD85A576583406522"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\page.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "0FD777702E036C1DE5FF89A388F207C7C608D9A0B6ACB304A3A5DB0E6DEEE9A1"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\part.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "A6CEE38BF91FEB70660B0CA234A5CDCB56C76E9B230C7BDDAFF8E10F2E779E6D"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\partQuantity.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "BB00117F094CB57AFA80A3F912E2DEB0EB3F176D1FAF0D98819CB6BE6F0DE1D7"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\preventiveMaintenance.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "9F277F00C016ED703DF1E40F1D6BD77CCBE9DCF0F6F4E24F59742AB2978864AF"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\purchaseOrder.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "1951920A899115AE38691360D9ECA0A15CE0B47D77E2DDA547A540A0456B8A18"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\reading.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "32C50BD36486652B965B45A096DACC0E69574997152C0E49B6B28019A9341C7A"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\relation.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "4C6089BF0C80A761E2758A07DCF901B2E50D3E2A040C85FB1C3E5416DC0E1B1B"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\request.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "91F18651087C52D3F307ACBB471CCF3F0F8C363916D2EED163549F2AAEDAE535"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\requestPortal.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "F182A361839D88E17D7B7C7CFBC35B6F9564BE28320D56CB5E082E1791C385CC"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\role.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "E3DFB86F6F69FDA550514BB50DDA44AF877F7936CBC669A490305E00B504A25E"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\schedule.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "FF4F550B8C0C86592133E9C0CA4944C3B3D39FAB5008FF5C55EBA66A2B47B8B5"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\setType.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "3BBE61862801D9355BBB473A085ED9886EFF9D3A771CD84A2518644E578CEBB4"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\subscriptionPlan.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "D5B210A48DC4BF5855D8DE420A833DCA08BAEC4E25084B15EF049DC5F7F21325"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\tasks.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "1088B898C0F537135070BC97318ECAAA1ED40FACB9953D1B25C47202F1103B1C"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\team.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "54136D497F1C35B9F80780308D6EE03C8B2656A3B542D2328B7AC7615D57C2FB"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\uiConfiguration.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "FD9E76208C1273133737F7E44711C055AF69F04B011253FD0074021CAE0CF4C7"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\user.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "0E157A7DC3F24D33E9C329FEB1CA1288558CCA1C29F290E637CD23D1B8B43B3F"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\userSettings.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "A5E844D3DDABE3CA9BDE9442DC911A6929A90F20633FAAD2ED5F67C5C874352D"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\vendor.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "923AF3D8C6F5CEA26707FC17DAA664537CA71678ECD9933C1E45C945C107204E"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\webhookEndpoint.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "466FB4DD1DD116CBCB67EE28933D5500406F551463F8390304536D0F64977876"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\workflow.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "C72F17CAE04B51B7AE7E5A80F4DE2691F172221A659021EA5939FA05C3CDF52A"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\workload.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "70C7CCD66547862B15CAE63E276541FE04424B7F5F347BBC96FC7AF1BFEA7AF8"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\workOrder.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "A5FD3448F846DDE575DA1E4B66318557568D5CBA6C7B9DA7CF7E7322D70018B4"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\workOrderBase.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "2D8532F10280920A0AE58A5B69D23CDAD41925AF75933305987A6218DDBDA559"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\workOrderConfiguration.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "08ADC4486D8D31AFBC94363172916899F72A5BBF8054BFA42E74E7888C2BB7C3"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\workOrderHistories.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "BE353D6C5E27FED93FDC3080F3410598EAA446CA966786787EB2E7B8C2D10096"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\workOrderMeterTrigger.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "210E02BC213929560C33833E0A56520340E6A6979B78B345F90210D175CC0A49"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\workOrderRequestConfiguration.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "39A686AC29E365139DC9AB1EE285605DFFEE8DC2024FB383B3995E4CA3D68BF1"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\analytics\\asset.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "10010D19A81DEB96AE243205FE2AF5A1A23630856E8D8C2DC1C1FAA47ADE3CAE"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\analytics\\part.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "22B936D3D3FBD1282264D244EF9249E98A06B2801DBC79F46D11FF698B03977C"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\analytics\\request.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "5B558F1F95C2412E7A7658ECB5F374772BB4B5C178631B4CAE89618EF28FCFBC"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\analytics\\user.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "836B534331C1F8EE1AB2402FE31B26D8BF47C17F6B4FE3F5FE43B58C42CF9835"
+    },
+    {
+        "path":  "frontend\\src\\models\\owns\\analytics\\workOrder.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "E5B8B11A6E46236A3E1328B16A22098B05BAD32A502EBD81C36BE3D3BA0A775E"
+    },
+    {
+        "path":  "frontend\\src\\router\\account.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "EE51930211D25421B1C963A63E7CC1971B0E187E15560131925FBBF482DC8FC0"
+    },
+    {
+        "path":  "frontend\\src\\router\\analytics.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "796E94F1F2597E662342F9732B6D4B1BDEE1A1939900F22F7E683600CCEEDFE1"
+    },
+    {
+        "path":  "frontend\\src\\router\\app.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "7E6A9728A3DE224AE429A22443554269F55577A7198E67C363E2DF0582195A2A"
+    },
+    {
+        "path":  "frontend\\src\\router\\index.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "BC84E7510CA09D2464C47A1350B2647456A5E661C1068C55DB59C4B69EEA33DC"
+    },
+    {
+        "path":  "frontend\\src\\router\\oauth.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "C7874C80316CD40B97E1FEA61E0B4F5EB3F20A94C4FB321D12A7A08E68F8461F"
+    },
+    {
+        "path":  "frontend\\src\\slices\\additionalCost.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "515138DEE1DCF388961F8507BE52FD4DC66689933A341B210E4DCF1269AD760B"
+    },
+    {
+        "path":  "frontend\\src\\slices\\apiKey.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "EE4AA396A724118E569032D9FEB114BAA5E3366EE1FB990302259A9071D97653"
+    },
+    {
+        "path":  "frontend\\src\\slices\\asset.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "BFDE00E8C5D85E773E2F7C96655D8927D11780844886D668D2F93282A3E6B3E7"
+    },
+    {
+        "path":  "frontend\\src\\slices\\assetDowntime.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "E9F837B471D17DF968A4702F7434E63374A0A5DA2E0075FF09431A006B06437E"
+    },
+    {
+        "path":  "frontend\\src\\slices\\category.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "D41227A0350ECE269F91604BC2334C21D6F527EBD5C6AD00950C0748148A093A"
+    },
+    {
+        "path":  "frontend\\src\\slices\\checklist.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "29232FA8014A4B4CDB55CDCEBFD99E65AB268BBB30C90DCEB0773B0E3BFEE63A"
+    },
+    {
+        "path":  "frontend\\src\\slices\\comment.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "111F819010ECB7BBD73295EED97145DDC536218047CEF996A3CF325024B94E3B"
+    },
+    {
+        "path":  "frontend\\src\\slices\\currency.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "4F18F87F613DA421A85B8528AC8A94A391BB86291EE6EE3A525485EB80787123"
+    },
+    {
+        "path":  "frontend\\src\\slices\\customer.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "8F7838C07F201F0190E41C900D2B75135A133208BC5260CF9B70F9927F783FB7"
+    },
+    {
+        "path":  "frontend\\src\\slices\\customField.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "C4BEF700C01C6BD9FBA08F7C72DFD7D835DD7971151D058214DC5660EB57E16D"
+    },
+    {
+        "path":  "frontend\\src\\slices\\exports.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "CE018E925DD9BE2FA8165C60FAF1E31D50524732141249F0D0533CEED0B03BEC"
+    },
+    {
+        "path":  "frontend\\src\\slices\\file.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "80BF720DD792ACA6966B3EB18857B4B61525AA91F980D31FE366109FAD5BCF30"
+    },
+    {
+        "path":  "frontend\\src\\slices\\floorPlan.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "1417235CE49ED35627D7F69B60840A684E22EE4D89F03723794195A8B523D965"
+    },
+    {
+        "path":  "frontend\\src\\slices\\labor.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "80FAB1B1C891DD611FD0CA030074128148E5322D6883E54375E9F07C2265B94A"
+    },
+    {
+        "path":  "frontend\\src\\slices\\license.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "235CE4B9C70F95AE786A057288B72EF0AB0202ABC9ABDDC878659DF4149A7A02"
+    },
+    {
+        "path":  "frontend\\src\\slices\\location.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "988F986A4D8E7AA9D78A23D2701CF2424A4D99228029931DA3E881F4FB288707"
+    },
+    {
+        "path":  "frontend\\src\\slices\\meter.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "F67AEC4428ED01BCEB40A3069095D82AA55D5E0C6B69DED2A78BC94CD1F3828F"
+    },
+    {
+        "path":  "frontend\\src\\slices\\multipart.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "82910970E339730D9DDCDCAD6342F5D81E17C5F398FEADA4F63C09CAB6FD69B0"
+    },
+    {
+        "path":  "frontend\\src\\slices\\notification.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "9941C9D8E151C064E9D75115413768CB491F7C8D53496A605A1D5742BD237FC6"
+    },
+    {
+        "path":  "frontend\\src\\slices\\part.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "141D95A6D94491B7671E76F90B3D1FCA77D7350DCCB36A126212A81B8FEE21AB"
+    },
+    {
+        "path":  "frontend\\src\\slices\\partQuantity.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "3D0E859B43D0013F94476CAE53B6179EE589B42F473D3AE8CE268DA68CD73ABA"
+    },
+    {
+        "path":  "frontend\\src\\slices\\preventiveMaintenance.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "162437811D3FF711E226734EBDD53C5ED49ACA2B8BDE20090A1FF2ACB7C3EB15"
+    },
+    {
+        "path":  "frontend\\src\\slices\\purchaseOrder.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "EE81A7334BC9FC1D9063F86D6A33462CDD18EE649DF08B196F90EB9028EA686E"
+    },
+    {
+        "path":  "frontend\\src\\slices\\reading.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "C68F6C88795F48BBF2D29211433FA5E7AB928BCF621A7F52046CC8B1BE378F5E"
+    },
+    {
+        "path":  "frontend\\src\\slices\\relation.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "3BBC8F616140BFD09B7E994F837F41A9BC53D9D3F17BF7BADD8D03EBF29E7723"
+    },
+    {
+        "path":  "frontend\\src\\slices\\request.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "6D215856DF8E3E762B56660242322C8F62801BE812BFD415E3A666E417BBC34A"
+    },
+    {
+        "path":  "frontend\\src\\slices\\requestPortal.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "B7A9E62D8FFB0A53AF8DCB5CAB9F3F4588B1AAFB2D95457A75E0DF2C1CF761F3"
+    },
+    {
+        "path":  "frontend\\src\\slices\\role.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "0BEFD90F52F46FA63995930CD0D322D575E03C40D2A0D96391CF0DD6A34C29BF"
+    },
+    {
+        "path":  "frontend\\src\\slices\\shiftConfiguration.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "5B3E0D68909CE40A990E859E732D5435C98D02A62EE4A27A0227C62CE09983BE"
+    },
+    {
+        "path":  "frontend\\src\\slices\\subscriptionPlan.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "52F8A103EDEECA69A172F8DC9BA778CC2D8BC0AB0AD4E33802688EC5324DFB96"
+    },
+    {
+        "path":  "frontend\\src\\slices\\task.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "25C03CC20E355375CDFB5165EB63151F1EBAD3E0033DF4E243270993E3A2F5F5"
+    },
+    {
+        "path":  "frontend\\src\\slices\\team.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "AC13D03A7150C2277DEE2FABC0CBCE79853C2D95BA9E2F6FA810FF680B78B5E3"
+    },
+    {
+        "path":  "frontend\\src\\slices\\user.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "787EEBC7F2AFD5BF231704262070BE59FD5E083A307BD28AD4936D4646ED6FF1"
+    },
+    {
+        "path":  "frontend\\src\\slices\\vendor.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "8ACC4EE58D22FA84EE7683CBA6D267DDF0A309B6F8363F7603382581FDC554BB"
+    },
+    {
+        "path":  "frontend\\src\\slices\\webhookEndpoint.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "07EF3BC0A353BB06919E3B5C40E156133CF225205440A62A8F3108279F3DCCE1"
+    },
+    {
+        "path":  "frontend\\src\\slices\\workflow.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "C4C5FDFA6D01CB99B1872E07A276D0CC6FB76975658ED40ED05A76BAD8C62BC6"
+    },
+    {
+        "path":  "frontend\\src\\slices\\workload.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "DBD699470D781CF25D7FAD6076447FDE2845F86E2EBC20C41705102A9A5D3739"
+    },
+    {
+        "path":  "frontend\\src\\slices\\workOrder.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "626344B1391EAA08631446B8922251B310287A89C9E404017F9FA40E10BD0983"
+    },
+    {
+        "path":  "frontend\\src\\slices\\workOrderHistory.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "2F866BAD1076EFBD6D659CCDA27A9B612A34D055C6E9D8F00F5231104841FF15"
+    },
+    {
+        "path":  "frontend\\src\\slices\\workOrderMeterTrigger.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "C195856B95CD7C98B6F55C54A517D30F201979E27E7F13D6E3DE6F077DD14E3D"
+    },
+    {
+        "path":  "frontend\\src\\slices\\analytics\\asset.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "7F555C9BF78BEA32D32EAC703C6BBAFE9AC7A37793769F15D7418211AF6DC0C9"
+    },
+    {
+        "path":  "frontend\\src\\slices\\analytics\\part.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "411750F043BE5E5F3A9CEAFB2C1761F8741A4AA4EA76C566860561E24D6698B1"
+    },
+    {
+        "path":  "frontend\\src\\slices\\analytics\\request.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "A805AB98C5128845111B9B49240E9C0815013F08ED076BC1407EBFD6ECEA38B8"
+    },
+    {
+        "path":  "frontend\\src\\slices\\analytics\\user.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "4E24F7C4CF9A87A18E93DA0DAA539DF8A0B0675AC8DD2575B03C6125B0F6982A"
+    },
+    {
+        "path":  "frontend\\src\\slices\\analytics\\workOrder.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "B8AC32015C6DF4A83FAB6A3CDC0BEEF778FCEA79DD4A8175011222521A07DE91"
+    },
+    {
+        "path":  "frontend\\src\\store\\index.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "02594E82D7715108E9545EF917AEE8E76F20952B8F85559367DE5276A2765D05"
+    },
+    {
+        "path":  "frontend\\src\\store\\rootReducer.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "C5852D9FAF765FA963407B73A4DC1A750C2F0D2C1E4D705C8BFB7B7F3637BE5C"
+    },
+    {
+        "path":  "frontend\\src\\theme\\base.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "A25AF283DF149E458A10D627908C0436078A0D5B012359FD0FF63A67C2872EFC"
+    },
+    {
+        "path":  "frontend\\src\\theme\\ThemeProvider.tsx",
+        "extension":  ".tsx",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "B19B7261D23B4C8E8CDE28BB43F6108821F15FA088EC17A306768413AEF74835"
+    },
+    {
+        "path":  "frontend\\src\\theme\\schemes\\GreyGooseTheme.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "F860AF326C7FD0F3894CDA5939ABDD535EF5CE755F3F35D85C551380F3599E2B"
+    },
+    {
+        "path":  "frontend\\src\\theme\\schemes\\PureLightTheme.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "9702BB7589B9B2B36A5AFC176DCFC30CE31B85850F544ED3560373A357CDCB81"
+    },
+    {
+        "path":  "frontend\\src\\theme\\schemes\\PurpleFlowTheme.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "5452255F40119BB3F261E7A5741F2E3585DA38DC98142A65C53E84DB73CF4952"
+    },
+    {
+        "path":  "frontend\\src\\types\\globals.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "A4900272C81828695269CC23854C971683469DA84C615D35B07A3B5FA3360A12"
+    },
+    {
+        "path":  "frontend\\src\\utils\\api.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "8A23B8B9C5E879EB1114CE9027515911F5E7B74822C2D156FE7F7CB81F145E32"
+    },
+    {
+        "path":  "frontend\\src\\utils\\array.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "8C9C6A10D270C676D0D1E132C427FFBA3DC29C89FF827EED44362558E768B632"
+    },
+    {
+        "path":  "frontend\\src\\utils\\cancellableRequest.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "292D6BE923F0C8D187C2A83AD6EE40C1B878E287B979159A9CAC4B43B6619E40"
+    },
+    {
+        "path":  "frontend\\src\\utils\\dates.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  true,
+        "sourceHash":  "9E78CA582A2DCD221866E1244DE55F28F786FB572DBB8B158FD091F7B219060A"
+    },
+    {
+        "path":  "frontend\\src\\utils\\displayers.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "FF53F978C673A6EE42618A578992AE945B46C30E7547F474EC63CBEC24E5EA50"
+    },
+    {
+        "path":  "frontend\\src\\utils\\filter.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "DCF52E9683927433707F05B4000975A5A3CBF011A93C5925FD42A769AD0BBC8B"
+    },
+    {
+        "path":  "frontend\\src\\utils\\formatters.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "20865C99068E5F8FEBEC1AC6A4D8295B49FC89DA9E0E2E62605F089052CB4AD5"
+    },
+    {
+        "path":  "frontend\\src\\utils\\generators.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "79CCF996D28549B3F0FAF6794295238D153DB00B662D94F137384A05EEEB0D20"
+    },
+    {
+        "path":  "frontend\\src\\utils\\items.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "A87C44CCE0D9F114CA818F936C94CA8647263E20A2FE30ACF1466E8EF8B5885E"
+    },
+    {
+        "path":  "frontend\\src\\utils\\jwt.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "7D2F20A9D10EC1C140CC2BE8720DDE4C4044EFF453CF5E44A86642113C1868D5"
+    },
+    {
+        "path":  "frontend\\src\\utils\\objectArray.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "C5C09F564505AA0C8B5238215E09F63BA6787821772FB5D77658F59DC2D960B5"
+    },
+    {
+        "path":  "frontend\\src\\utils\\overall.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "2599C0FAD616C56A3E8CFE1CDB304A10536DEA4352D56E16B0D79982A8CE0372"
+    },
+    {
+        "path":  "frontend\\src\\utils\\randomId.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "DA037C1B1154C43D2D980ADF9D0744C2A820BCD1E4CE58AD47B8CD8BFE5E0306"
+    },
+    {
+        "path":  "frontend\\src\\utils\\redux.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "7E9FE21FE97322324E6CFB0D8A0A7D7D5D9FA8949014A723CA31CEE5DA0D500D"
+    },
+    {
+        "path":  "frontend\\src\\utils\\roles.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "655FF6D9036760136174BB3B29C97CB3473C3A5B237BD77729B7A6D7DA67930E"
+    },
+    {
+        "path":  "frontend\\src\\utils\\states.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "D0B88922802E3E12A9CA0257E990DFD5E1F000A3E13E98AAD05E38E339111AEC"
+    },
+    {
+        "path":  "frontend\\src\\utils\\urlPaths.ts",
+        "extension":  ".ts",
+        "legacyBranding":  true,
+        "nonAscii":  false,
+        "sourceHash":  "F05058007188AAB19FD682F9346729DF79DBE28F1B48974BB92E4977F8674CCD"
+    },
+    {
+        "path":  "frontend\\src\\utils\\userApi.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "190464EE22E2BBD4C0E0B6A7D01BDEACE2A1E61064857E5DD8D82A46D4B86CE6"
+    },
+    {
+        "path":  "frontend\\src\\utils\\validators.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "6ED657C0A376309F8C276CF5C2A996868C3559F660E9010EE406AE3D64088E3C"
+    },
+    {
+        "path":  "frontend\\src\\utils\\wait.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "3009C2E3DD8E71F1357468347387A80B54CE8BD1D625BEB52794DC2A25BEAA6E"
+    },
+    {
+        "path":  "frontend\\src\\utils\\woBase.ts",
+        "extension":  ".ts",
+        "legacyBranding":  false,
+        "nonAscii":  false,
+        "sourceHash":  "487F3743F667515333D8A940186A6F6D40BE00B752F6D1CC6C6383CBB9E9ED03"
+    }
+]

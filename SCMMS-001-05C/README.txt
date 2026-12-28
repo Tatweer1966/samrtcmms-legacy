@@ -1,0 +1,1 @@
+SCMMS-001-05C frontend functional workbench increment. Six domains, in-memory CRUD, search, status, CSV, KPI. Not persistent or backend-integrated. Requires installed 05B baseline. Review INSTALL.ps1 before execution. Run npm run build after installation.

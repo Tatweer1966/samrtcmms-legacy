@@ -1,0 +1,325 @@
+import React, { useMemo, useState } from 'react';
+import {
+  Box, Chip, Divider, MenuItem, Paper,
+  Stack, TextField, Typography
+} from '@mui/material';
+import { useTranslation } from 'react-i18next';
+import type {
+  WorkOrder,
+  WorkOrderPriority,
+  WorkOrderStatus
+} from './domain/workOrder.types';
+
+const now = '2026-11-22T08:00:00Z';
+
+const orders: WorkOrder[] = [
+  {
+    id: 'WO-001',
+    number: 'WO-001',
+    title: 'MRI cooling system inspection',
+    description: 'Investigate cooling temperature alarm.',
+    type: 'corrective',
+    priority: 'critical',
+    status: 'open',
+    assetId: 'MRI-001',
+    requestedAt: now,
+    tasks: [],
+    labor: [],
+    materials: [],
+    attachments: [],
+    comments: [],
+    events: [],
+    createdAt: now,
+    updatedAt: now
+  },
+  {
+    id: 'WO-002',
+    number: 'WO-002',
+    title: 'Ventilator functional inspection',
+    description: 'Perform inspection and functional tests.',
+    type: 'preventive',
+    priority: 'high',
+    status: 'assigned',
+    assetId: 'VENT-002',
+    assignedTechnicianId: 'TECH-001',
+    requestedAt: now,
+    tasks: [],
+    labor: [],
+    materials: [],
+    attachments: [],
+    comments: [],
+    events: [],
+    createdAt: now,
+    updatedAt: now
+  },
+  {
+    id: 'WO-003',
+    number: 'WO-003',
+    title: 'Air handling unit filter replacement',
+    description: 'Replace filters and verify airflow.',
+    type: 'corrective',
+    priority: 'medium',
+    status: 'in_progress',
+    assetId: 'AHU-003',
+    requestedAt: now,
+    tasks: [],
+    labor: [],
+    materials: [],
+    attachments: [],
+    comments: [],
+    events: [],
+    createdAt: now,
+    updatedAt: now
+  }
+];
+
+const statuses: WorkOrderStatus[] = [
+  'draft', 'open', 'assigned', 'in_progress',
+  'on_hold', 'completed', 'closed', 'cancelled'
+];
+
+const priorities: WorkOrderPriority[] = [
+  'low', 'medium', 'high', 'critical'
+];
+
+const arStatus: Record<WorkOrderStatus, string> = {
+  draft: '\u0645\u0633\u0648\u062f\u0629',
+  open: '\u0645\u0641\u062a\u0648\u062d',
+  assigned: '\u0645\u0633\u0646\u062f',
+  in_progress: '\u0642\u064a\u062f \u0627\u0644\u062a\u0646\u0641\u064a\u0630',
+  on_hold: '\u0645\u0639\u0644\u0642',
+  completed: '\u0645\u0643\u062a\u0645\u0644',
+  closed: '\u0645\u063a\u0644\u0642',
+  cancelled: '\u0645\u0644\u063a\u0649'
+};
+
+const arPriority: Record<WorkOrderPriority, string> = {
+  low: '\u0645\u0646\u062e\u0641\u0636\u0629',
+  medium: '\u0645\u062a\u0648\u0633\u0637\u0629',
+  high: '\u0639\u0627\u0644\u064a\u0629',
+  critical: '\u062d\u0631\u062c\u0629'
+};
+export default function WorkOrdersPage() {
+  const { i18n } = useTranslation();
+  const ar = i18n.language.toLowerCase().startsWith('ar');
+  const statusLabel = (value: WorkOrderStatus) =>
+    ar ? arStatus[value] : value.replace('_', ' ');
+  const priorityLabel = (value: WorkOrderPriority) =>
+    ar ? arPriority[value] : value;
+
+  const [query, setQuery] = useState('');
+  const [status, setStatus] = useState('all');
+  const [priority, setPriority] = useState('all');
+  const [selectedId, setSelectedId] = useState('WO-001');
+
+  const text = ar
+    ? {
+        title: '\u0625\u062f\u0627\u0631\u0629 \u0623\u0648\u0627\u0645\u0631 \u0627\u0644\u0639\u0645\u0644',
+        search: '\u0627\u0644\u0628\u062d\u062b',
+        status: '\u0627\u0644\u062d\u0627\u0644\u0629',
+        priority: '\u0627\u0644\u0623\u0648\u0644\u0648\u064a\u0629',
+        orders: '\u0623\u0648\u0627\u0645\u0631 \u0627\u0644\u0639\u0645\u0644',
+        details: '\u0627\u0644\u062a\u0641\u0627\u0635\u064a\u0644',
+        asset: '\u0627\u0644\u0623\u0635\u0644',
+        technician: '\u0627\u0644\u0641\u0646\u064a',
+        all: '\u0627\u0644\u0643\u0644',
+        empty: '\u0644\u0627 \u062a\u0648\u062c\u062f \u0646\u062a\u0627\u0626\u062c',
+        demo: '\u0628\u064a\u0627\u0646\u0627\u062a \u062a\u062c\u0631\u064a\u0628\u064a\u0629'
+      }
+    : {
+        title: 'Work Order Management',
+        search: 'Search',
+        status: 'Status',
+        priority: 'Priority',
+        orders: 'Work Orders',
+        details: 'Work Order Details',
+        asset: 'Asset',
+        technician: 'Technician',
+        all: 'All',
+        empty: 'No matching work orders',
+        demo: 'Demonstration data'
+      };
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+
+    return orders.filter((order) =>
+      (
+        order.number.toLowerCase().includes(q) ||
+        order.title.toLowerCase().includes(q) ||
+        (order.assetId || '').toLowerCase().includes(q)
+      ) &&
+      (status === 'all' || order.status === status) &&
+      (priority === 'all' || order.priority === priority)
+    );
+  }, [query, status, priority]);
+
+  const selected = filtered.find((order) => order.id === selectedId);
+
+  return (
+    <Box
+      dir={ar ? 'rtl' : 'ltr'}
+      sx={{ width: '100%', minWidth: 0 }}
+    >
+      <Stack spacing={2}>
+        <Box>
+          <Typography variant="h4">{text.title}</Typography>
+          <Typography color="text.secondary">
+            {text.demo}
+          </Typography>
+        </Box>
+
+        <Stack
+          direction={{ xs: 'column', lg: 'row' }}
+          spacing={2}
+          alignItems="stretch"
+          sx={{ direction: 'ltr' }}
+        >
+          <Paper
+            variant="outlined"
+            dir={ar ? 'rtl' : 'ltr'}
+            sx={{ p: 2, flex: '0 0 170px', minWidth: 0 }}
+          >
+            <Typography fontWeight={700} gutterBottom>
+              {text.status}
+            </Typography>
+
+            <Stack spacing={1}>
+              {['all', ...statuses].map((value) => (
+                <Chip
+                  key={value}
+                  clickable
+                  color={status === value ? 'primary' : 'default'}
+                  label={
+                    (value === 'all' ? text.all : statusLabel(value as WorkOrderStatus)) +
+                    ' (' +
+                    orders.filter(
+                      (order) =>
+                        value === 'all' || order.status === value
+                    ).length +
+                    ')'
+                  }
+                  onClick={() => setStatus(value)}
+                />
+              ))}
+            </Stack>
+          </Paper>
+
+          <Paper
+            variant="outlined"
+            dir={ar ? 'rtl' : 'ltr'}
+            sx={{ p: 2, flex: '1 1 320px', minWidth: 0 }}
+          >
+            <Typography fontWeight={700} gutterBottom>
+              {text.orders}
+            </Typography>
+
+            <Stack spacing={1} sx={{ mb: 2 }}>
+              <TextField
+                size="small"
+                label={text.search}
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+              />
+
+              <TextField
+                select
+                size="small"
+                label={text.priority}
+                value={priority}
+                onChange={(event) => setPriority(event.target.value)}
+              >
+                <MenuItem value="all">{text.all}</MenuItem>
+                {priorities.map((value) => (
+                  <MenuItem key={value} value={value}>
+                    {value}
+                  </MenuItem>
+                ))}
+              </TextField>
+            </Stack>
+
+            <Stack spacing={1}>
+              {filtered.map((order) => (
+                <Paper
+                  key={order.id}
+                  variant="outlined"
+                  onClick={() => setSelectedId(order.id)}
+                  sx={{
+                    p: 1.5,
+                    cursor: 'pointer',
+                    bgcolor: selectedId === order.id ? 'action.selected' : 'background.paper',
+                    borderColor:
+                      selectedId === order.id
+                        ? 'primary.main'
+                        : 'divider'
+                  }}
+                >
+                  <Typography fontWeight={700}>
+                    {order.number}
+                  </Typography>
+                  <Typography variant="body2">
+                    {order.title}
+                  </Typography>
+                  <Stack direction="row" spacing={1} sx={{ mt: 1 }}>
+                    <Chip size="small" label={statusLabel(order.status)} />
+                    <Chip
+                      size="small"
+                      label={priorityLabel(order.priority)}
+                      color={
+                        order.priority === 'critical'
+                          ? 'error'
+                          : order.priority === 'high'
+                          ? 'warning'
+                          : 'default'
+                      }
+                    />
+                  </Stack>
+                </Paper>
+              ))}
+
+              {filtered.length === 0 && (
+                <Typography color="text.secondary">
+                  {text.empty}
+                </Typography>
+              )}
+            </Stack>
+          </Paper>
+
+          <Paper
+            variant="outlined"
+            dir={ar ? 'rtl' : 'ltr'}
+            sx={{ p: 2, flex: '2 1 360px', minWidth: 0 }}
+          >
+            <Typography fontWeight={700}>
+              {text.details}
+            </Typography>
+            <Divider sx={{ my: 2 }} />
+
+            {selected ? (
+              <Stack spacing={2}>
+                <Typography variant="h5">
+                  {selected.number}
+                </Typography>
+                <Typography>{selected.title}</Typography>
+                <Chip label={statusLabel(selected.status)} />
+                <Typography>
+                  {text.asset}: {selected.assetId || '-'}
+                </Typography>
+                <Typography>
+                  {text.technician}:{' '}
+                  {selected.assignedTechnicianId || '-'}
+                </Typography>
+                <Divider />
+                <Typography>{selected.description}</Typography>
+              </Stack>
+            ) : (
+              <Typography color="text.secondary">
+                {text.empty}
+              </Typography>
+            )}
+          </Paper>
+        </Stack>
+      </Stack>
+    </Box>
+  );
+}

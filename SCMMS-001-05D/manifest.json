@@ -1,0 +1,10 @@
+{
+  "milestone": "SCMMS-001-05D",
+  "files": [
+    {
+      "path": "src/content/own/HealthcareWorkspace/index.tsx",
+      "expected_sha256": "f644b50827ecc3a474a1923d859a795a1eddd1b7c6b1d063db62c9ab771642a9",
+      "new_sha256": "32f5e6ee934afd64349b85ec3fe44e5a781edd46b1cbaaaafaf83caef6828899"
+    }
+  ]
+}

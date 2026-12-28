@@ -1,0 +1,11 @@
+{
+  "milestone": "SCMMS-001-05C",
+  "target": "C:\\smartcmms\\frontend",
+  "files": [
+    {
+      "path": "src/content/own/HealthcareWorkspace/index.tsx",
+      "expected_sha256": "b8724410f4c14603d733b330e560aa040ba4282c8868eea5b9a432253288c58e",
+      "new_sha256": "f644b50827ecc3a474a1923d859a795a1eddd1b7c6b1d063db62c9ab771642a9"
+    }
+  ]
+}

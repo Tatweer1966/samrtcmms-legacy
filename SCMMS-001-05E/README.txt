@@ -1,0 +1,1 @@
+SCMMS-001-05E: equipment-to-work-order linking, reference validation, service history, due equipment and work-order creation. In-memory frontend only. Requires exact 05D source hash. No authentication/backend/database changes.

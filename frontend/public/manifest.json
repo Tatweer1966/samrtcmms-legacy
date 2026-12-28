@@ -1,0 +1,22 @@
+﻿{
+    "description":  "Unified Maintenance Management Platform",
+    "short_name":  "SmartCmms",
+    "background_color":  "#F2F5F9",
+    "icons":  [
+                  {
+                      "type":  "image/png",
+                      "sizes":  "192x192",
+                      "src":  "/smartcmms/smartcmms-icon-192.png"
+                  },
+                  {
+                      "type":  "image/png",
+                      "sizes":  "512x512",
+                      "src":  "/smartcmms/smartcmms-icon-512.png"
+                  }
+              ],
+    "theme_color":  "#071B30",
+    "display":  "standalone",
+    "name":  "SmartCmms",
+    "scope":  "/",
+    "start_url":  "/app/healthcare"
+}

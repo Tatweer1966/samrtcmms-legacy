@@ -1,0 +1,1 @@
+SCMMS-001-05D incremental frontend-only domain fields and validations. Requires exact 05C file hash. In-memory only. No authentication, backend, database, or Docker changes. Run INSTALL.ps1 then npm run build.
